@@ -2053,6 +2053,7 @@
           <button type="button" class="action-btn" onclick="exportWorksheetHTML()">下載 HTML</button>
           <button type="button" class="action-btn" onclick="exportWorksheetPNG()">下載 PNG</button>
           <button type="button" class="action-btn" onclick="exportRecordsJSON()">匯出作答紀錄 JSON</button>
+          <button type="button" class="action-btn" onclick="submitToGoogleSheet()">送出作答至試算表</button>
         </div>
       </div>
 
@@ -2068,6 +2069,39 @@
   </div>
 
   <api-shim></api-shim>
+      const GAS_URL = "https://script.google.com/macros/s/AKfycbwAClVxBG2fs7uta1VotUgI40tUAYqmSQyRLlkHeBgkwICOYQmOsqdxId7U7LvfOpdkNw/exec";
+
+    async function submitToGoogleSheet() {
+      const name = (document.getElementById('student-name-input')?.value || '').trim();
+      const seat = (document.getElementById('student-seat-input')?.value || '').trim();
+
+      if (!name || !seat) {
+        alert("請先在「精熟測驗與證書」分頁填寫姓名與座號，再送出作答！");
+        return;
+      }
+
+      const payload = {
+        name: name,
+        seat: seat,
+        difficulty: APP_STATE.difficulty,
+        progress: APP_STATE.completedTasks.size + " 項任務",
+        score: APP_STATE.quizPassed ? `${APP_STATE.quizScore}/${APP_STATE.quizTotal}` : "尚未完成測驗",
+        answers: APP_STATE.worksheetAnswers
+      };
+
+      try {
+        await fetch(GAS_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+        alert("作答已送出至老師的試算表！");
+      } catch (err) {
+        alert("送出失敗，請檢查網路連線後再試一次。");
+      }
+    }
+
   <script>
     /* ==================== GLOBAL FRESH STATE (No storage persistence on reload) ==================== */
     const UDL_GOALS = [
