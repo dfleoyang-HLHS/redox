@@ -1,0 +1,2566 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="artifact-type" content="tool">
+<meta name="design-style" content="kiln">
+<title>氧化還原反應｜日系手繪互動學習室</title>
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600&family=Shippori+Mincho:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light;
+  --background: #f4f1ea;
+  --surface-container-low: #ebe6db;
+  --surface-container: #e3ddd0;
+  --surface-container-high: #d9d1c2;
+  --surface-paper: #faf8f3;
+  --on-surface: #1c1b18;
+  --on-surface-variant: #5e5a51;
+  --outline: #1c1b18;
+  --outline-variant: #d2cbbd;
+  --primary: #1c1b18;
+  --on-primary: #f4f1ea;
+  --primary-container: #ebe6db;
+  --on-primary-container: #1c1b18;
+  --secondary: #4a5d46;
+  --tertiary: #9e3b2b;
+  --error: #9e2a22;
+  --on-error: #f4f1ea;
+  --positive: #3e6b48;
+  --warning: #8a6220;
+  --focus: #4a5d46;
+  --pastel-sage: #dce7da;
+  --pastel-ochre: #f2e5cb;
+  --pastel-sky: #dce6ee;
+  --pastel-rose: #f2dedb;
+  --pastel-lavender: #e5e0ec;
+  --data-1: #4a5d46;
+  --data-2: #9e3b2b;
+  --data-3: #3d5a73;
+  --data-4: #8a6f48;
+  --data-context: #c7bfb0;
+  --font-headline: 'Shippori Mincho', serif;
+  --font-body: 'Noto Sans TC', 'Plus Jakarta Sans', sans-serif;
+  --font-label: 'Geist Mono', 'Noto Sans TC', monospace;
+  --display-size: clamp(1.35rem, 1.15rem + 0.8vw, 1.75rem);
+  --headline-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.4rem);
+  --subhead-size: clamp(1rem, 0.95rem + 0.25vw, 1.15rem);
+  --body-size: clamp(0.9375rem, 0.9rem + 0.12vw, 1rem);
+  --label-size: 0.75rem;
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.25rem;
+  --rounded: 0.375rem;
+  --rounded-lg: 0.75rem;
+  --rule-sumi: 1.5px solid var(--outline);
+  --rule-sumi-left: 3px solid var(--outline);
+  --rule-linen: 1px solid var(--outline-variant);
+  --sketch-border: 2px solid var(--outline);
+  --shadow-paper: 2px 3px 0 var(--outline-variant);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  overflow: hidden;
+  overflow-x: clip;
+  background-color: var(--background);
+  background-image: radial-gradient(var(--outline-variant) 0.7px, transparent 0.7px);
+  background-size: 22px 22px;
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: 1.65;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2.5px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* App Shell: locked 100vh */
+.app-shell {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+}
+
+.app-header {
+  position: static !important;
+  background: var(--surface-paper);
+  border-bottom: var(--rule-sumi);
+  padding: var(--space-sm) var(--space-lg);
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1.2fr) auto;
+  gap: var(--space-md);
+  align-items: center;
+}
+
+.brand-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  min-width: 0;
+}
+
+.seal-stamp {
+  border: 1.5px solid var(--tertiary);
+  color: var(--tertiary);
+  font-family: var(--font-label);
+  font-size: 0.7rem;
+  font-weight: 500;
+  padding: 0.25rem 0.3rem;
+  writing-mode: vertical-rl;
+  line-height: 1.1;
+  flex-shrink: 0;
+  border-radius: 3px 6px 4px 5px;
+}
+
+.title-block h1 {
+  margin: 0;
+  font-family: var(--font-headline);
+  font-size: var(--display-size);
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.goal-pill {
+  margin-top: var(--space-xs);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-xs);
+  font-size: 0.82rem;
+  color: var(--secondary);
+}
+
+.goal-badge {
+  background: var(--pastel-sage);
+  color: var(--on-surface);
+  border: 1px solid var(--secondary);
+  border-radius: 12px 4px 10px 6px;
+  padding: 0.1rem 0.5rem;
+  font-weight: 500;
+}
+
+.header-controls {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  min-width: 0;
+}
+
+.progress-wrap {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+}
+
+.progress-track {
+  flex: 1;
+  height: 10px;
+  background: var(--surface-container);
+  border: 1px solid var(--outline);
+  border-radius: 8px 4px 9px 5px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--secondary);
+  transition: width var(--dur-long) var(--ease-out);
+}
+
+.difficulty-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  flex-wrap: wrap;
+}
+
+.diff-label {
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+  margin-right: var(--space-xs);
+}
+
+.chip-btn {
+  min-height: 32px;
+  padding: 0.2rem 0.65rem;
+  border: 1.5px solid var(--outline);
+  background: var(--surface-paper);
+  border-radius: 10px 4px 8px 5px;
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+}
+
+.chip-btn:hover { background: var(--surface-container-low); }
+.chip-btn.is-active {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+.export-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  justify-content: flex-end;
+}
+
+.action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 40px;
+  padding: 0.35rem 0.75rem;
+  border: 1.5px solid var(--outline);
+  border-radius: 9px 5px 11px 4px;
+  background: var(--surface-container-low);
+  font-size: 0.84rem;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: var(--shadow-paper);
+  transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+}
+
+.action-btn:hover { background: var(--surface-container); transform: translateY(-1px); }
+.action-btn:active { transform: translateY(0); }
+.action-btn.is-primary {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.action-btn.is-primary:hover { background: var(--secondary); }
+
+/* Main Split Workspace */
+.workspace {
+  display: grid;
+  grid-template-columns: 270px minmax(0, 1fr);
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.sidebar {
+  background: var(--surface-container-low);
+  border-right: var(--rule-sumi);
+  padding: var(--space-md);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.sidebar-heading {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+  padding-bottom: var(--space-xs);
+  border-bottom: var(--rule-linen);
+  margin: 0;
+}
+
+.nav-item {
+  width: 100%;
+  text-align: left;
+  padding: 0.65rem 0.75rem;
+  background: var(--surface-paper);
+  border: 1.5px solid var(--outline-variant);
+  border-left: 3.5px solid var(--outline-variant);
+  border-radius: 10px 4px 8px 5px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  min-height: 44px;
+  transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+}
+
+.nav-item:hover {
+  background: var(--pastel-ochre);
+  border-color: var(--outline);
+}
+
+.nav-item.is-active {
+  background: var(--pastel-sage);
+  border-color: var(--outline);
+  border-left: 4px solid var(--tertiary);
+  box-shadow: var(--shadow-paper);
+}
+
+.nav-title {
+  font-weight: 600;
+  font-size: 0.92rem;
+  display: block;
+}
+
+.nav-sub {
+  font-size: 0.75rem;
+  color: var(--on-surface-variant);
+  display: block;
+}
+
+.nav-status {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 1.5px solid var(--outline);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  background: var(--surface-paper);
+}
+
+.nav-status.is-done {
+  background: var(--positive);
+  border-color: var(--positive);
+  color: var(--on-primary);
+}
+
+.sidebar-note {
+  margin-top: auto;
+  padding: var(--space-sm);
+  background: var(--pastel-ochre);
+  border: 1.5px dashed var(--outline);
+  border-radius: 12px 5px 10px 6px;
+  font-size: 0.8rem;
+  color: var(--on-surface);
+}
+
+/* Detail Panel */
+.detail-panel {
+  overflow-y: auto;
+  padding: var(--space-lg) var(--space-xl);
+  min-width: 0;
+}
+
+.module-view { display: none; max-width: 960px; margin: 0 auto; }
+.module-view.is-active { display: block; animation: fadeIn var(--dur-short) var(--ease-out); }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Hand-drawn Washi Cards */
+.hand-card {
+  background: var(--surface-paper);
+  border: 1.5px solid var(--outline);
+  border-radius: 16px 6px 14px 8px;
+  padding: var(--space-lg);
+  margin-bottom: var(--space-lg);
+  box-shadow: var(--shadow-paper);
+}
+
+.hand-card.is-sage { background: var(--pastel-sage); }
+.hand-card.is-ochre { background: var(--pastel-ochre); }
+.hand-card.is-sky { background: var(--pastel-sky); }
+.hand-card.is-rose { background: var(--pastel-rose); }
+
+.section-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-sm);
+  border-bottom: var(--rule-linen);
+  padding-bottom: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+
+.section-header h2 {
+  margin: 0;
+  font-family: var(--font-headline);
+  font-size: var(--headline-size);
+  font-weight: 600;
+}
+
+.kicker {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--secondary);
+  background: var(--surface-container-low);
+  padding: 0.15rem 0.55rem;
+  border: 1px solid var(--outline-variant);
+  border-radius: 8px 3px 7px 4px;
+}
+
+/* Think Before Starting Card */
+.think-card {
+  background: var(--pastel-ochre);
+  border: 1.5px dashed var(--outline);
+  border-radius: 14px 5px 12px 6px;
+  margin-bottom: var(--space-lg);
+  overflow: hidden;
+}
+
+.think-toggle {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  padding: var(--space-md);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 600;
+  cursor: pointer;
+  min-height: 44px;
+}
+
+.think-body {
+  display: none;
+  padding: 0 var(--space-md) var(--space-md);
+  border-top: 1px dashed var(--outline-variant);
+}
+
+.think-card.is-open .think-body { display: block; }
+
+/* Accordion Cards */
+.accordion-list { display: flex; flex-direction: column; gap: var(--space-sm); margin-bottom: var(--space-lg); }
+
+.accordion-item {
+  background: var(--surface-paper);
+  border: 1.5px solid var(--outline);
+  border-radius: 12px 4px 10px 5px;
+  overflow: hidden;
+}
+
+.accordion-trigger {
+  width: 100%;
+  background: var(--surface-container-low);
+  border: 0;
+  padding: 0.75rem var(--space-md);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  min-height: 44px;
+}
+
+.accordion-trigger:hover { background: var(--surface-container); }
+
+.accordion-content {
+  display: none;
+  padding: var(--space-md);
+  border-top: 1px solid var(--outline-variant);
+}
+
+.accordion-item.is-open .accordion-content { display: block; }
+
+/* Simulation Canvas Box */
+.sim-box {
+  background: var(--surface-paper);
+  border: 1.5px solid var(--outline);
+  border-left: var(--rule-sumi-left);
+  border-radius: 14px 6px 12px 6px;
+  padding: var(--space-md);
+  margin-bottom: var(--space-lg);
+}
+
+.sim-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-sm);
+  padding-bottom: var(--space-sm);
+  border-bottom: var(--rule-linen);
+}
+
+.sim-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.svg-stage {
+  width: 100%;
+  min-height: 240px;
+  background: var(--background);
+  border: 1px solid var(--outline-variant);
+  border-radius: 10px 4px 10px 4px;
+  display: block;
+}
+
+.slider-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-md);
+  margin-top: var(--space-sm);
+  padding-top: var(--space-sm);
+  border-top: var(--rule-linen);
+}
+
+.slider-row label {
+  font-weight: 600;
+  font-size: 0.88rem;
+}
+
+.slider-row input[type="range"] {
+  flex: 1;
+  min-width: 160px;
+  accent-color: var(--secondary);
+}
+
+.sim-caption {
+  margin-top: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  background: var(--pastel-sage);
+  border-radius: 8px 4px 8px 4px;
+  font-size: 0.9rem;
+}
+
+/* Tables */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: var(--space-sm) 0;
+  font-size: 0.9rem;
+}
+
+.data-table th, .data-table td {
+  padding: 0.55rem 0.65rem;
+  border-bottom: var(--rule-linen);
+  text-align: left;
+  vertical-align: top;
+}
+
+.data-table th {
+  border-top: var(--rule-sumi);
+  border-bottom: var(--rule-sumi);
+  background: var(--surface-container-low);
+  font-family: var(--font-label);
+  font-size: 0.8rem;
+}
+
+/* Auto-expanding Textarea & Multimodal Worksheet */
+.worksheet-box {
+  background: var(--pastel-sky);
+  border: 1.5px solid var(--outline);
+  border-radius: 14px 6px 12px 5px;
+  padding: var(--space-md);
+  margin-top: var(--space-md);
+}
+
+.mode-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin: var(--space-sm) 0;
+}
+
+.auto-textarea {
+  width: 100%;
+  min-height: 74px;
+  padding: 0.65rem 0.75rem;
+  background: var(--surface-paper);
+  border: 1.5px solid var(--outline);
+  border-radius: 8px 4px 10px 5px;
+  resize: none;
+  overflow: hidden;
+  line-height: 1.55;
+}
+
+.input-label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.88rem;
+  margin-bottom: var(--space-xs);
+}
+
+.field-input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
+  background: var(--surface-paper);
+  border: 1.5px solid var(--outline);
+  border-radius: 8px 4px 8px 4px;
+}
+
+.draw-area {
+  display: none;
+  background: var(--surface-paper);
+  border: 1.5px dashed var(--outline);
+  border-radius: 10px;
+  padding: var(--space-sm);
+}
+
+.draw-area.is-visible { display: block; }
+
+.sketch-canvas {
+  width: 100%;
+  height: 170px;
+  background: var(--surface-paper);
+  border: 1px solid var(--outline-variant);
+  border-radius: 6px;
+  cursor: crosshair;
+  touch-action: none;
+  display: block;
+}
+
+/* Quiz & Feedback */
+.quiz-card {
+  background: var(--surface-paper);
+  border: 1.5px solid var(--outline);
+  border-radius: 14px 5px 12px 6px;
+  padding: var(--space-md);
+  margin-bottom: var(--space-md);
+}
+
+.quiz-options {
+  display: grid;
+  gap: var(--space-xs);
+  margin: var(--space-sm) 0;
+}
+
+.quiz-opt {
+  text-align: left;
+  padding: 0.55rem 0.8rem;
+  min-height: 44px;
+  background: var(--background);
+  border: 1.5px solid var(--outline-variant);
+  border-radius: 9px 4px 8px 5px;
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out);
+}
+
+.quiz-opt:hover { background: var(--pastel-ochre); border-color: var(--outline); }
+.quiz-opt.is-selected { background: var(--pastel-sky); border-color: var(--outline); font-weight: 600; }
+.quiz-opt.is-correct { background: var(--pastel-sage); border-color: var(--positive); }
+.quiz-opt.is-wrong { background: var(--pastel-rose); border-color: var(--error); }
+
+.feedback-pill {
+  margin-top: var(--space-sm);
+  padding: 0.6rem 0.85rem;
+  border-radius: 10px 4px 8px 5px;
+  border: 1.5px solid var(--outline);
+  font-size: 0.9rem;
+  display: none;
+}
+
+.feedback-pill.is-visible { display: block; }
+.feedback-pill.is-ok { background: var(--pastel-sage); border-color: var(--positive); }
+.feedback-pill.is-try { background: var(--pastel-ochre); border-color: var(--warning); }
+
+.hint-box {
+  margin-top: var(--space-xs);
+  padding: 0.5rem 0.75rem;
+  background: var(--surface-container-low);
+  border-left: 3px solid var(--tertiary);
+  border-radius: 4px 8px 6px 4px;
+  font-size: 0.86rem;
+  display: none;
+}
+
+.hint-box.is-visible { display: block; }
+
+/* Certificate Preview */
+.cert-frame {
+  background: var(--surface-paper);
+  border: 3px double var(--outline);
+  border-radius: 16px 8px 14px 10px;
+  padding: var(--space-xl);
+  text-align: center;
+  position: relative;
+  box-shadow: var(--shadow-paper);
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: var(--space-md);
+}
+
+.inline-status {
+  font-size: 0.82rem;
+  color: var(--secondary);
+  margin-left: var(--space-xs);
+}
+
+.hidden-input { display: none; }
+
+@media (max-width: 640px) {
+  html, body { height: auto; overflow: auto; }
+  .app-shell { height: auto; overflow: visible; }
+  .app-header { grid-template-columns: 1fr; padding: var(--space-sm) var(--space-md); }
+  .export-bar { justify-content: flex-start; }
+  .workspace { grid-template-columns: 1fr; height: auto; overflow: visible; }
+  .sidebar { border-right: 0; border-bottom: var(--rule-sumi); max-height: 240px; }
+  .detail-panel { padding: var(--space-md); overflow: visible; }
+}
+
+@media print {
+  html, body, .app-shell, .workspace, .detail-panel {
+    height: auto !important;
+    overflow: visible !important;
+  }
+  .sidebar, .export-bar, .sim-controls { display: none !important; }
+  .module-view { display: block !important; page-break-inside: avoid; margin-bottom: 1.5rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <header class="app-header">
+    <div class="brand-row">
+      <div class="seal-stamp" aria-hidden="true">氧化還原</div>
+      <div class="title-block">
+        <h1>高中化學「氧化還原反應」互動探究室</h1>
+        <div class="goal-pill">
+          <strong>今天我要學會：</strong>
+          <span class="goal-badge" id="goal-text">我能判別氧化數變化並追蹤電子轉移方向</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="header-controls">
+      <div class="progress-wrap">
+        <span>學習進度</span>
+        <div class="progress-track" aria-label="單元完成進度">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+        <span id="progress-label">0% (0/7)</span>
+      </div>
+      <div class="difficulty-row" role="group" aria-label="難度選擇">
+        <span class="diff-label">難度分級：</span>
+        <button type="button" class="chip-btn is-active" data-diff="basic" onclick="setDifficulty('basic')">基礎（3題）</button>
+        <button type="button" class="chip-btn" data-diff="advanced" onclick="setDifficulty('advanced')">進階（5題）</button>
+        <button type="button" class="chip-btn" data-diff="challenge" onclick="setDifficulty('challenge')">挑戰（7題）</button>
+      </div>
+    </div>
+
+    <div class="export-bar">
+      <button type="button" class="action-btn is-primary" onclick="exportWorksheetPDF()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M12 18v-6"/><path d="M9 15l3 3 3-3"/></svg>
+        下載成 PDF
+      </button>
+      <button type="button" class="action-btn" onclick="exportWorksheetHTML()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+        下載 HTML
+      </button>
+      <button type="button" class="action-btn" onclick="exportWorksheetPNG()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+        下載 PNG
+      </button>
+    </div>
+  </header>
+
+  <div class="workspace">
+    <aside class="sidebar" aria-label="單元章節選單">
+      <p class="sidebar-heading">8 節課學習地圖</p>
+      <button type="button" class="nav-item is-active" data-mod="m0" onclick="switchModule('m0')">
+        <span><span class="nav-title">0. 概念圖與 8 節課總覽</span><span class="nav-sub">知識樹與課綱脈絡</span></span>
+        <span class="nav-status" id="st-m0">○</span>
+      </button>
+      <button type="button" class="nav-item" data-mod="m1" onclick="switchModule('m1')">
+        <span><span class="nav-title">1. 生活現象與定義演進</span><span class="nav-sub">第1節｜電子轉移與反例</span></span>
+        <span class="nav-status" id="st-m1">○</span>
+      </button>
+      <button type="button" class="nav-item" data-mod="m2" onclick="switchModule('m2')">
+        <span><span class="nav-title">2. 氧化數記帳與金屬活性</span><span class="nav-sub">第2–3節｜六大規則與排序</span></span>
+        <span class="nav-status" id="st-m2">○</span>
+      </button>
+      <button type="button" class="nav-item" data-mod="m3" onclick="switchModule('m3')">
+        <span><span class="nav-title">3. 反應式雙法平衡</span><span class="nav-sub">第4–5節｜氧化數法與半反應</span></span>
+        <span class="nav-status" id="st-m3">○</span>
+      </button>
+      <button type="button" class="nav-item" data-mod="m4" onclick="switchModule('m4')">
+        <span><span class="nav-title">4. 滴定定量與有機氧化數</span><span class="nav-sub">第6–7節｜KMnO₄ 與碘滴定</span></span>
+        <span class="nav-status" id="st-m4">○</span>
+      </button>
+      <button type="button" class="nav-item" data-mod="m5" onclick="switchModule('m5')">
+        <span><span class="nav-title">5. 電化學電池與金屬腐蝕</span><span class="nav-sub">第8節｜鋅銅電池、濃差與電解</span></span>
+        <span class="nav-status" id="st-m5">○</span>
+      </button>
+      <button type="button" class="nav-item" data-mod="m6" onclick="switchModule('m6')">
+        <span><span class="nav-title">6. 精熟學習測驗與證書</span><span class="nav-sub">總結評量｜雙層提示與認證</span></span>
+        <span class="nav-status" id="st-m6">○</span>
+      </button>
+
+      <div class="sidebar-note">
+        <strong>手繪探究提示</strong><br>
+        可隨時切換上方「難度分級」，並在各節工作區寫下筆記或繪圖，系統會自動保存你的學習紀錄。
+        <div id="export-msg" style="margin-top:0.4rem;color:var(--secondary);font-weight:600;"></div>
+      </div>
+    </aside>
+
+    <main class="detail-panel" id="detail-panel">
+      <!-- MODULE 0: Concept Map & 8-Lesson Overview -->
+      <section class="module-view is-active" id="view-m0">
+        <div class="think-card" id="think-m0">
+          <button type="button" class="think-toggle" onclick="toggleThink('think-m0')">
+            <span>開始前先想想：為什麼高中化學要把反應分成三大系統？</span>
+            <span>展開 / 收合</span>
+          </button>
+          <div class="think-body">
+            <p>依據現行高中化學課綱，化學反應可大略分成<strong>酸鹼反應</strong>、<strong>沉澱反應</strong>與<strong>氧化還原反應</strong>。想一想：小蘇打加熱分解、鐘乳石形成、酸鹼中和（NaOH + HCl）與離子沉澱（NaCl + AgNO₃）前後，各原子的氧化數是否改變？</p>
+          </div>
+        </div>
+
+        <div class="hand-card">
+          <div class="section-header">
+            <h2>氧化還原反應｜概念圖與 8 節課知識脈絡</h2>
+            <span class="kicker">概念圖 Concept Diagram</span>
+          </div>
+          <p>採用「現象觀察 → 符號記帳 → 反應平衡 → 定量實驗 → 跨界整合」的螺旋推進邏輯，將微觀電子轉移與生活應用串聯成知識樹。</p>
+          <svg class="svg-stage" viewBox="0 0 820 330" aria-label="氧化還原單元概念圖">
+            <rect x="10" y="10" width="800" height="310" rx="14" fill="var(--surface-paper)" stroke="var(--outline-variant)" stroke-width="1.5" stroke-dasharray="6 4"/>
+            <!-- Center Hub -->
+            <rect x="305" y="22" width="210" height="54" rx="12" fill="var(--pastel-sage)" stroke="var(--outline)" stroke-width="2"/>
+            <text x="410" y="46" text-anchor="middle" font-size="16" font-weight="700" fill="var(--on-surface)">氧化還原反應</text>
+            <text x="410" y="65" text-anchor="middle" font-size="11.5" fill="var(--secondary)">電子轉移 / 氧化數升降平衡</text>
+            <!-- Branches -->
+            <path d="M335 76 C260 105, 160 100, 110 125" fill="none" stroke="var(--outline)" stroke-width="1.8"/>
+            <path d="M375 76 C335 105, 310 105, 305 125" fill="none" stroke="var(--outline)" stroke-width="1.8"/>
+            <path d="M445 76 C485 105, 510 105, 515 125" fill="none" stroke="var(--outline)" stroke-width="1.8"/>
+            <path d="M485 76 C560 105, 660 100, 710 125" fill="none" stroke="var(--outline)" stroke-width="1.8"/>
+            <!-- 4 Main Nodes -->
+            <rect x="26" y="125" width="170" height="72" rx="10" fill="var(--pastel-ochre)" stroke="var(--outline)" stroke-width="1.8"/>
+            <text x="111" y="148" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--on-surface)">第1–3節：本質與記帳</text>
+            <text x="111" y="167" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">得失氧/電子・六大規則</text>
+            <text x="111" y="184" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">氧化劑/還原劑・活性表</text>
+
+            <rect x="218" y="125" width="176" height="72" rx="10" fill="var(--pastel-sky)" stroke="var(--outline)" stroke-width="1.8"/>
+            <text x="306" y="148" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--on-surface)">第4–5節：反應式平衡</text>
+            <text x="306" y="167" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">原子與電荷雙守恆</text>
+            <text x="306" y="184" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">氧化數法・半反應法</text>
+
+            <rect x="416" y="125" width="182" height="72" rx="10" fill="var(--pastel-rose)" stroke="var(--outline)" stroke-width="1.8"/>
+            <text x="507" y="148" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--on-surface)">第6–7節：定量與有機</text>
+            <text x="507" y="167" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">KMnO₄ 標定與草酸根</text>
+            <text x="507" y="184" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">碘滴定有效氯・碳平均價</text>
+
+            <rect x="620" y="125" width="174" height="72" rx="10" fill="var(--pastel-lavender)" stroke="var(--outline)" stroke-width="1.8"/>
+            <text x="707" y="148" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--on-surface)">第8節：電化學與腐蝕</text>
+            <text x="707" y="167" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">鋅銅電池・鹽橋・濃差</text>
+            <text x="707" y="184" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">電解競爭・電鍍・生鏽</text>
+
+            <!-- Bottom Synthesis Bar -->
+            <line x1="111" y1="197" x2="111" y2="230" stroke="var(--tertiary)" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <line x1="306" y1="197" x2="306" y2="230" stroke="var(--tertiary)" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <line x1="507" y1="197" x2="507" y2="230" stroke="var(--tertiary)" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <line x1="707" y1="197" x2="707" y2="230" stroke="var(--tertiary)" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <rect x="44" y="230" width="732" height="70" rx="10" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+            <text x="410" y="255" text-anchor="middle" font-size="13" font-weight="700" fill="var(--tertiary)">生活與素養核心連結</text>
+            <text x="410" y="276" text-anchor="middle" font-size="11.5" fill="var(--on-surface)">居家安全（氯系 NaClO 切勿混鹽酸產 Cl₂）｜食品抗氧化（維他命 C／E）｜植物光合與呼吸作用｜能源電池與防蝕</text>
+          </svg>
+        </div>
+
+        <div class="accordion-list">
+          <div class="accordion-item is-open">
+            <button type="button" class="accordion-trigger" onclick="toggleAcc(this)">
+              <span>8 節課（每節 50 分鐘）進度總表</span>
+              <span>展開 / 收合</span>
+            </button>
+            <div class="accordion-content">
+              <table class="data-table">
+                <thead><tr><th>節次</th><th>單元主題</th><th>核心概念與實驗活動</th></tr></thead>
+                <tbody>
+                  <tr><td>第 1 節</td><td>從生活現象到電子轉移</td><td>狹義得失氧／氫、廣義電子轉移、非氧化還原辨析、鋅片入硫酸銅示範</td></tr>
+                  <tr><td>第 2 節</td><td>化學世界的電子記帳本</td><td>氧化數定義（電負度分配假想電荷）、六大規則與過氧化物／氫化物例外</td></tr>
+                  <tr><td>第 3 節</td><td>氧化劑、還原劑與金屬活性</td><td>失升氧還／得降還氧、高爐煉鐵、光合與呼吸作用、金屬活性順序</td></tr>
+                  <tr><td>第 4 節</td><td>氧化還原反應式平衡（一）</td><td>氧化數平衡法五步驟、酸鹼環境、自身氧化還原定量比例</td></tr>
+                  <tr><td>第 5 節</td><td>氧化還原反應式平衡（二）</td><td>半反應拆解（Ce⁴⁺＋Sn²⁺、MnO₄⁻＋C₂O₄²⁻）、酸鹼介質轉換技巧</td></tr>
+                  <tr><td>第 6 節</td><td>氧化還原滴定（一）</td><td>當量概念、KMnO₄ 自指示劑標定草酸鈉、Mn²⁺ 自身催化與廢液回收</td></tr>
+                  <tr><td>第 7 節</td><td>氧化還原滴定（二）與有機</td><td>碘滴定法測市售漂白劑有效氯（澱粉指示劑變色）、有機碳平均氧化數</td></tr>
+                  <tr><td>第 8 節</td><td>電化學電池、電解與腐蝕</td><td>鋅銅電池與鹽橋、標準還原電位、能斯特與濃差電池、電解電鍍與鋼鐵生鏽</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="worksheet-box" id="ws-m0"></div>
+      </section>
+
+      <!-- MODULE 1: Lesson 1 Definitions & Daily Life -->
+      <section class="module-view" id="view-m1">
+        <div class="think-card" id="think-m1">
+          <button type="button" class="think-toggle" onclick="toggleThink('think-m1')">
+            <span>開始前先想想：沒有氧氣參與的反應，也可能是氧化還原嗎？</span>
+            <span>展開 / 收合</span>
+          </button>
+          <div class="think-body">
+            <p>例如：氫氣與硫反應生成硫化氫（H₂ ＋ 1/8 S₈ → H₂S），或把鋅片放入藍色硫酸銅溶液（CuSO₄）中。反應式裡沒有自由氧氣分子，為什麼仍屬於氧化還原反應？</p>
+          </div>
+        </div>
+
+        <div class="sim-box">
+          <div class="section-header">
+            <h2>動態視覺化：鋅片放入硫酸銅溶液的電子轉移</h2>
+            <span class="kicker">Zn(s) + Cu²⁺(aq) → Zn²⁺(aq) + Cu(s)</span>
+          </div>
+          <div class="sim-toolbar">
+            <div class="sim-controls">
+              <button type="button" class="chip-btn is-active" onclick="simControl('m1','play')">播放</button>
+              <button type="button" class="chip-btn" onclick="simControl('m1','pause')">暫停</button>
+              <button type="button" class="chip-btn" onclick="simControl('m1','step')">單步</button>
+              <button type="button" class="chip-btn" onclick="simControl('m1','reset')">重設</button>
+            </div>
+            <div class="sim-controls">
+              <span class="diff-label">速度：</span>
+              <button type="button" class="chip-btn" onclick="setSimSpeed('m1',0.5)">0.5x</button>
+              <button type="button" class="chip-btn is-active" onclick="setSimSpeed('m1',1)">1x</button>
+              <button type="button" class="chip-btn" onclick="setSimSpeed('m1',2)">2x</button>
+            </div>
+          </div>
+          <svg id="svg-m1" class="svg-stage" viewBox="0 0 760 260" aria-label="鋅銅置換電子轉移動畫">
+            <rect x="20" y="20" width="720" height="220" rx="12" fill="var(--surface-paper)" stroke="var(--outline-variant)"/>
+            <!-- Beaker -->
+            <path d="M120 55 L120 215 Q120 225 130 225 L350 225 Q360 225 360 215 L360 55" fill="var(--pastel-sky)" stroke="var(--outline)" stroke-width="2.2"/>
+            <text x="240" y="45" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-surface)">藍色 CuSO₄(aq) 溶液</text>
+            <!-- Zinc Plate -->
+            <rect id="m1-zn-plate" x="155" y="72" width="38" height="138" rx="4" fill="var(--data-context)" stroke="var(--outline)" stroke-width="2"/>
+            <text x="174" y="142" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-surface)">Zn</text>
+            <!-- Deposited Copper -->
+            <rect id="m1-cu-coat" x="190" y="95" width="8" height="115" rx="3" fill="var(--tertiary)" opacity="0"/>
+            <!-- Moving particles -->
+            <g id="m1-zn-atom" transform="translate(193,125)">
+              <circle r="15" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="1.8"/>
+              <text y="4" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-surface)">Zn(0)</text>
+            </g>
+            <g id="m1-cu-ion" transform="translate(305,125)">
+              <circle r="15" fill="var(--pastel-sky)" stroke="var(--outline)" stroke-width="1.8"/>
+              <text y="4" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--on-surface)">Cu²⁺</text>
+            </g>
+            <g id="m1-e1" transform="translate(205,112)" opacity="0">
+              <circle r="7" fill="var(--tertiary)"/>
+              <text y="3" text-anchor="middle" font-size="9" fill="var(--surface-paper)">e⁻</text>
+            </g>
+            <g id="m1-e2" transform="translate(205,138)" opacity="0">
+              <circle r="7" fill="var(--tertiary)"/>
+              <text y="3" text-anchor="middle" font-size="9" fill="var(--surface-paper)">e⁻</text>
+            </g>
+            <!-- Half reaction card on right -->
+            <rect x="405" y="42" width="315" height="175" rx="10" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+            <text x="422" y="70" font-size="13" font-weight="700" fill="var(--tertiary)">氧化半反應（失去電子）</text>
+            <text x="422" y="92" font-size="13" fill="var(--on-surface)">Zn(s) → Zn²⁺(aq) + 2e⁻（還原劑）</text>
+            <line x1="422" y1="108" x2="700" y2="108" stroke="var(--outline-variant)"/>
+            <text x="422" y="132" font-size="13" font-weight="700" fill="var(--secondary)">還原半反應（獲得電子）</text>
+            <text x="422" y="154" font-size="13" fill="var(--on-surface)">Cu²⁺(aq) + 2e⁻ → Cu(s)（氧化劑）</text>
+            <line x1="422" y1="170" x2="700" y2="170" stroke="var(--outline-variant)"/>
+            <text id="m1-stage-label" x="422" y="196" font-size="12" font-weight="700" fill="var(--on-surface)">階段 1：Zn 原子準備釋出 2 個價電子</text>
+          </svg>
+          <div class="slider-row">
+            <label for="slider-m1">手動拖動反應進度：</label>
+            <input type="range" id="slider-m1" min="0" max="100" value="0" oninput="onSliderM1(this.value)">
+            <span id="val-m1" class="kicker">0%</span>
+          </div>
+          <div class="sim-caption" id="cap-m1">觀察重點：電子直接由鋅原子表面轉移給銅離子，無法透過外電路產生電流，屬於伴隨放熱的氧化還原置換反應。</div>
+        </div>
+
+        <div class="accordion-list">
+          <div class="accordion-item is-open">
+            <button type="button" class="accordion-trigger" onclick="toggleAcc(this)">
+              <span>狹義定義 vs. 廣義定義對照表</span>
+              <span>展開 / 收合</span>
+            </button>
+            <div class="accordion-content">
+              <table class="data-table">
+                <thead><tr><th>定義層次</th><th>氧化反應</th><th>還原反應</th><th>代表實例</th></tr></thead>
+                <tbody>
+                  <tr><td>狹義定義</td><td>物質與氧化合（或失去氫）</td><td>物質失去氧（或與氫化合）</td><td>Mg(s) + ZnO → MgO(s) + Zn(s)；2Fe₂O₃ + 3C → 4Fe + 3CO₂</td></tr>
+                  <tr><td>廣義定義</td><td>失去電子（氧化數上升）</td><td>獲得電子（氧化數下降）</td><td>Cu(s) + 2Ag⁺(aq) → Cu²⁺(aq) + 2Ag(s)</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" onclick="toggleAcc(this)">
+              <span>跨科視覺化：葉綠體光合作用 vs. 粒線體呼吸作用（ATP 能量循環）</span>
+              <span>展開 / 收合</span>
+            </button>
+            <div class="accordion-content">
+              <svg class="svg-stage" viewBox="0 0 760 200" aria-label="光合作用與呼吸作用氧化還原循環圖">
+                <rect x="12" y="12" width="736" height="176" rx="12" fill="var(--surface-paper)" stroke="var(--outline-variant)"/>
+                <rect x="34" y="42" width="230" height="116" rx="12" fill="var(--pastel-sage)" stroke="var(--outline)" stroke-width="1.8"/>
+                <text x="149" y="68" text-anchor="middle" font-size="14" font-weight="700" fill="var(--on-surface)">葉綠體（光合作用）</text>
+                <text x="149" y="92" text-anchor="middle" font-size="11.5" fill="var(--on-surface-variant)">6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂</text>
+                <text x="149" y="114" text-anchor="middle" font-size="11.5" fill="var(--secondary)">O₂ 來自「水的分解」（水被氧化）</text>
+                <text x="149" y="134" text-anchor="middle" font-size="11.5" fill="var(--tertiary)">CO₂ 被還原成葡萄糖（+4 → 0）</text>
+
+                <path d="M270 72 L486 72" fill="none" stroke="var(--secondary)" stroke-width="2"/>
+                <text x="378" y="62" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--secondary)">產生 C₆H₁₂O₆ 與 O₂（吸能）→</text>
+                <path d="M486 128 L270 128" fill="none" stroke="var(--tertiary)" stroke-width="2"/>
+                <text x="378" y="148" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--tertiary)">← 釋出 CO₂、H₂O 與 ATP（放能）</text>
+
+                <rect x="496" y="42" width="230" height="116" rx="12" fill="var(--pastel-ochre)" stroke="var(--outline)" stroke-width="1.8"/>
+                <text x="611" y="68" text-anchor="middle" font-size="14" font-weight="700" fill="var(--on-surface)">粒線體（真核細胞呼吸）</text>
+                <text x="611" y="92" text-anchor="middle" font-size="11.5" fill="var(--on-surface-variant)">葡萄糖分解產生 ATP 供能</text>
+                <text x="611" y="114" text-anchor="middle" font-size="11.5" fill="var(--tertiary)">葡萄糖為還原劑・O₂ 為氧化劑</text>
+                <text x="611" y="134" text-anchor="middle" font-size="11.5" fill="var(--secondary)">ATP/ADP 偏低時促進有機物氧化</text>
+              </svg>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" onclick="toggleAcc(this)">
+              <span>生活中的氧化還原與安全警示（含反例辨析）</span>
+              <span>展開 / 收合</span>
+            </button>
+            <div class="accordion-content">
+              <ul>
+                <li><strong>漂白與消毒</strong>：次氯酸鈉（NaClO，漂白水，pH 9–12）為強氧化劑，可漂白紙漿與棉麻纖維，但不適用於羊毛、絲、尼龍；<strong>切勿與鹽酸（HCl）等強酸混用</strong>，以免產生刺激性氯氣造成肺水腫或呼吸衰竭。過氧化氫（3% H₂O₂）處理小傷口時，血液酵素催化產生氧氣殺菌。</li>
+                <li><strong>食品保存與漂白警訊</strong>：食品中添加維他命 C（抗壞血酸）、維他命 E、類胡蘿蔔素作為<strong>還原劑（抗氧化劑）</strong>；竹筷與金針若用二氧化硫（SO₂）漂白，SO₂ 在此反應中為<strong>還原劑</strong>（來源題辨析重點）。</li>
+                <li><strong>光合與呼吸作用</strong>：光合作用 6 CO₂ + 6 H₂O → C₆H₁₂O₆ + 6 O₂ 中，<strong>CO₂ 被還原</strong>成葡萄糖、水被氧化生成氧氣；呼吸作用中<strong>葡萄糖是還原劑</strong>。</li>
+                <li><strong>非氧化還原反例</strong>：離子沉澱（NaCl + AgNO₃ → NaNO₃ + AgCl）、酸鹼中和（NaOH + HCl → NaCl + H₂O）、小蘇打加熱分解、地下洞穴形成鐘乳石（各元素氧化數皆不變）。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="worksheet-box" id="ws-m1"></div>
+      </section>
+
+      <!-- MODULE 2: Lesson 2-3 Oxidation Number & Metal Activity -->
+      <section class="module-view" id="view-m2">
+        <div class="think-card" id="think-m2">
+          <button type="button" class="think-toggle" onclick="toggleThink('think-m2')">
+            <span>開始前先想想：為什麼氧有時不是 -2、氫有時不是 +1？</span>
+            <span>展開 / 收合</span>
+          </button>
+          <div class="think-body">
+            <p>氧化數是依據電負度大小「假設性」分配共用電子的化學會計數值，不等於共價分子中的真實電荷。試想在 H₂O₂（過氧化氫）、OF₂（二氟化氧）與 NaH（氫化鈉）中，誰的電負度較大？</p>
+          </div>
+        </div>
+
+        <div class="sim-box">
+          <div class="section-header">
+            <h2>互動計算器：電子記帳本（氧化數指派演練）</h2>
+            <span class="kicker">電負度分配假想電荷</span>
+          </div>
+          <div class="sim-controls" style="margin-bottom:0.75rem;">
+            <button type="button" class="chip-btn is-active" onclick="selectOxSample(0)">H₂SO₄ 中的 S</button>
+            <button type="button" class="chip-btn" onclick="selectOxSample(1)">MnO₄⁻ 中的 Mn</button>
+            <button type="button" class="chip-btn" onclick="selectOxSample(2)">K₂Cr₂O₇ 中的 Cr</button>
+            <button type="button" class="chip-btn" onclick="selectOxSample(3)">H₂O₂ 中的 O（例外）</button>
+            <button type="button" class="chip-btn" onclick="selectOxSample(4)">NaH 中的 H（例外）</button>
+            <button type="button" class="chip-btn" onclick="selectOxSample(5)">OF₂ 中的 O（例外）</button>
+          </div>
+          <svg id="svg-m2" class="svg-stage" viewBox="0 0 760 220" aria-label="氧化數電子記帳圖解"></svg>
+          <div class="slider-row">
+            <label for="slider-m2">金屬活性／還原力序列探索（點拖檢視）：</label>
+            <input type="range" id="slider-m2" min="0" max="16" value="4" oninput="onSliderM2(this.value)">
+            <span id="val-m2" class="kicker">Al</span>
+          </div>
+          <div class="sim-caption" id="cap-m2">序列：K &gt; Na &gt; Ca &gt; Mg &gt; Al &gt; C &gt; Zn &gt; Cr &gt; Fe &gt; Sn &gt; Pb &gt; H &gt; Cu &gt; Hg &gt; Ag &gt; Pt &gt; Au。因 Mg 活性大於 C，點燃的鎂帶可在 CO₂ 中繼續燃燒（2Mg + CO₂ → 2MgO + C），鎂粉失火絕不可用 CO₂ 滅火器！</div>
+        </div>
+
+        <div class="accordion-list">
+          <div class="accordion-item is-open">
+            <button type="button" class="accordion-trigger" onclick="toggleAcc(this)">
+              <span>氧化數六大黃金規則與優先順序</span>
+              <span>展開 / 收合</span>
+            </button>
+            <div class="accordion-content">
+              <table class="data-table">
+                <thead><tr><th>規則項目</th><th>判斷準則</th><th>來源實例與例外</th></tr></thead>
+                <tbody>
+                  <tr><td>1. 單質狀態</td><td>純元素單質氧化數為 0</td><td>O₂、N₂、Na、P₄、S₈、C（鑽石/石墨）皆為 0</td></tr>
+                  <tr><td>2. 單原子離子</td><td>等於所帶電荷數</td><td>Na⁺ (+1)、Mg²⁺ (+2)、Al³⁺ (+3)、Cl⁻ (-1)</td></tr>
+                  <tr><td>3. 氫的氧化數</td><td>通常為 +1；金屬氫化物為 -1</td><td>H₂O 中 H 為 +1；NaH、CaH₂ 中 H 為 -1</td></tr>
+                  <tr><td>4. 氧的氧化數</td><td>通常為 -2；過氧化物 -1；遇氟 +2</td><td>H₂O (-2)、H₂O₂ (-1)、OF₂ (+2)</td></tr>
+                  <tr><td>5. 氟的氧化數</td><td>電負度極高，化合物中永遠為 -1</td><td>HF、OF₂ 中 F 皆為 -1</td></tr>
+                  <tr><td>6. 總和守恆</td><td>中性分子總和 0；多原子離子等於淨電荷</td><td>優先序：IA(+1)、IIA(+2)、Al(+3)、F(-1)、H(+1)、O(-2)、Cl/Br/I(-1)</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" onclick="toggleAcc(this)">
+              <span>組成原子氧化數指派優先順序階梯圖</span>
+              <span>展開 / 收合</span>
+            </button>
+            <div class="accordion-content">
+              <svg class="svg-stage" viewBox="0 0 760 135" aria-label="氧化數指派優先順序圖">
+                <rect x="10" y="10" width="740" height="115" rx="10" fill="var(--surface-paper)" stroke="var(--outline-variant)"/>
+                <rect x="28" y="34" width="160" height="68" rx="8" fill="var(--pastel-sage)" stroke="var(--outline)" stroke-width="1.6"/>
+                <text x="108" y="57" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--on-surface)">第一優先（固定）</text>
+                <text x="108" y="76" text-anchor="middle" font-size="11.5" fill="var(--on-surface-variant)">IA(+1)・IIA(+2)・Al(+3)</text>
+                <text x="108" y="93" text-anchor="middle" font-size="11.5" fill="var(--tertiary)">F 永遠 (-1)</text>
+                <text x="205" y="72" font-size="16" font-weight="700" fill="var(--outline)">→</text>
+                <rect x="226" y="34" width="110" height="68" rx="8" fill="var(--pastel-ochre)" stroke="var(--outline)" stroke-width="1.6"/>
+                <text x="281" y="60" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--on-surface)">第二優先</text>
+                <text x="281" y="83" text-anchor="middle" font-size="12" fill="var(--on-surface)">H (+1)</text>
+                <text x="352" y="72" font-size="16" font-weight="700" fill="var(--outline)">→</text>
+                <rect x="374" y="34" width="110" height="68" rx="8" fill="var(--pastel-sky)" stroke="var(--outline)" stroke-width="1.6"/>
+                <text x="429" y="60" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--on-surface)">第三優先</text>
+                <text x="429" y="83" text-anchor="middle" font-size="12" fill="var(--on-surface)">O (-2)</text>
+                <text x="500" y="72" font-size="16" font-weight="700" fill="var(--outline)">→</text>
+                <rect x="522" y="34" width="120" height="68" rx="8" fill="var(--pastel-rose)" stroke="var(--outline)" stroke-width="1.6"/>
+                <text x="582" y="60" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--on-surface)">第四優先</text>
+                <text x="582" y="83" text-anchor="middle" font-size="11.5" fill="var(--on-surface)">Cl / Br / I (-1)</text>
+                <text x="656" y="72" font-size="16" font-weight="700" fill="var(--outline)">→</text>
+                <rect x="676" y="34" width="58" height="68" rx="8" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.6"/>
+                <text x="705" y="72" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-surface)">其餘</text>
+              </svg>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" onclick="toggleAcc(this)">
+              <span>「失升氧還、得降還氧」角色判別口訣</span>
+              <span>展開 / 收合</span>
+            </button>
+            <div class="accordion-content">
+              <p><strong>還原劑</strong>：失去電子 → 氧化數上升 → 發生氧化反應 → 幫助對方還原（例：C、H₂、CO、SO₂、CH₄、Na₂S₂O₃、H₂C₂O₄）。<br>
+              <strong>氧化劑</strong>：得到電子 → 氧化數下降 → 發生還原反應 → 幫助對方氧化（例：O₂、O₃、F₂、Cl₂、Br₂、HClO、KClO₃、濃 H₂SO₄、H₂O₂、HNO₃、K₂Cr₂O₇、KMnO₄）。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="worksheet-box" id="ws-m2"></div>
+      </section>
+
+      <!-- MODULE 3: Lesson 4-5 Balancing Equations -->
+      <section class="module-view" id="view-m3">
+        <div class="think-card" id="think-m3">
+          <button type="button" class="think-toggle" onclick="toggleThink('think-m3')">
+            <span>開始前先想想：為什麼不能只靠觀察法猜係數？</span>
+            <span>展開 / 收合</span>
+          </button>
+          <div class="think-body">
+            <p>離子方程式不僅必須滿足<strong>原子種類與數目守恆</strong>，更必須滿足<strong>反應前後總電荷相等（電荷不滅）</strong>，以及氧化數總增加量等於總減少量。</p>
+          </div>
+        </div>
+
+        <div class="sim-box">
+          <div class="section-header">
+            <h2>步驟動畫：雙軌反應式平衡演練（5 步驟）</h2>
+            <span class="kicker">氧化數法 &amp; 半反應法</span>
+          </div>
+          <div class="sim-toolbar">
+            <div class="sim-controls">
+              <button type="button" class="chip-btn is-active" onclick="setBalanceMode('acid')">酸性：MnO₄⁻ + C₂O₄²⁻</button>
+              <button type="button" class="chip-btn" onclick="setBalanceMode('base')">鹼性自身：I₂ + OH⁻</button>
+              <button type="button" class="chip-btn" onclick="setBalanceMode('half')">半反應暖身：Ce⁴⁺ + Sn²⁺</button>
+            </div>
+            <div class="sim-controls">
+              <button type="button" class="chip-btn is-active" onclick="simControl('m3','play')">播放</button>
+              <button type="button" class="chip-btn" onclick="simControl('m3','pause')">暫停</button>
+              <button type="button" class="chip-btn" onclick="simControl('m3','step')">單步</button>
+              <button type="button" class="chip-btn" onclick="simControl('m3','reset')">重設</button>
+              <button type="button" class="chip-btn" onclick="setSimSpeed('m3',0.5)">0.5x</button>
+              <button type="button" class="chip-btn is-active" onclick="setSimSpeed('m3',1)">1x</button>
+              <button type="button" class="chip-btn" onclick="setSimSpeed('m3',2)">2x</button>
+            </div>
+          </div>
+          <svg id="svg-m3" class="svg-stage" viewBox="0 0 760 240" aria-label="反應式平衡步驟圖解"></svg>
+          <div class="slider-row">
+            <label for="slider-m3">切換平衡步驟（第 1–5 步）：</label>
+            <input type="range" id="slider-m3" min="1" max="5" value="1" oninput="onSliderM3(this.value)">
+            <span id="val-m3" class="kicker">步驟 1 / 5</span>
+          </div>
+          <div class="sim-caption" id="cap-m3"></div>
+        </div>
+
+        <div class="accordion-list">
+          <div class="accordion-item is-open">
+            <button type="button" class="accordion-trigger" onclick="toggleAcc(this)">
+              <span>氧化數平衡法 vs. 半反應平衡法步驟對照</span>
+              <span>展開 / 收合</span>
+            </button>
+            <div class="accordion-content">
+              <table class="data-table">
+                <thead><tr><th>步驟</th><th>氧化數平衡法</th><th>半反應平衡法（酸性水溶液）</th></tr></thead>
+                <tbody>
+                  <tr><td>1</td><td>找出氧化數改變的原子，先平衡其原子數</td><td>拆出「氧化半反應」與「還原半反應」，先平衡 H、O 以外原子</td></tr>
+                  <tr><td>2</td><td>計算氧化數增加量與減少量</td><td>各半反應以 H₂O 平衡 O、以 H⁺ 平衡 H、以電子 e⁻ 平衡電荷</td></tr>
+                  <tr><td>3</td><td>乘上最小公倍數使升降總和相等</td><td>將兩半反應乘上整數，使失電子數 ＝ 得電子數</td></tr>
+                  <tr><td>4</td><td>酸性以 H⁺、鹼性以 OH⁻ 平衡電荷</td><td>兩半反應相加，消去電子與兩側相同物質（H⁺ / H₂O）</td></tr>
+                  <tr><td>5</td><td>以 H₂O 平衡 H 或 O 並最終驗算</td><td>驗算各元素原子數與總電荷守恆（鹼性可在兩側補 OH⁻ 中和 H⁺）</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="worksheet-box" id="ws-m3"></div>
+      </section>
+
+      <!-- MODULE 4: Lesson 6-7 Titrations & Organic Redox -->
+      <section class="module-view" id="view-m4">
+        <div class="think-card" id="think-m4">
+          <button type="button" class="think-toggle" onclick="toggleThink('think-m4')">
+            <span>開始前先想想：為什麼碘滴定不能一開始就加澱粉指示劑？</span>
+            <span>展開 / 收合</span>
+          </button>
+          <div class="think-body">
+            <p>碘滴定法中必須等到溶液裡的碘顏色明顯變淡黃色時，才加入 5 mL 澱粉指示劑，讓溶液呈藍黑色後再滴定至藍黑色消失，才能確保終點敏銳。而且須在中性或酸性中進行，因鹼性會使 I₂ 生成 IO⁻、I⁻ 與 IO₃⁻。</p>
+          </div>
+        </div>
+
+        <div class="sim-box">
+          <div class="section-header">
+            <h2>滴定操作模型：KMnO₄ 標定與碘滴定法測漂白劑有效氯</h2>
+            <span class="kicker">定量實驗模擬器</span>
+          </div>
+          <div class="sim-controls" style="margin-bottom:0.75rem;">
+            <button type="button" class="chip-btn is-active" onclick="setTitrationMode('kmno4')">實驗 A：KMnO₄ 滴定 C₂O₄²⁻</button>
+            <button type="button" class="chip-btn" onclick="setTitrationMode('iodine')">實驗 B：碘滴定測漂白劑有效氯</button>
+          </div>
+          <svg id="svg-m4" class="svg-stage" viewBox="0 0 760 240" aria-label="氧化還原滴定錐形瓶變色圖"></svg>
+          <div class="slider-row">
+            <label for="slider-m4">拖動滴定管滴入體積（0% → 120% 當量點）：</label>
+            <input type="range" id="slider-m4" min="0" max="120" value="25" oninput="onSliderM4(this.value)">
+            <span id="val-m4" class="kicker">25% 當量</span>
+          </div>
+          <div class="sim-caption" id="cap-m4"></div>
+        </div>
+
+        <div class="accordion-list">
+          <div class="accordion-item is-open">
+            <button type="button" class="accordion-trigger" onclick="toggleAcc(this)">
+              <span>兩大經典滴定實驗與有機碳氧化數整理</span>
+              <span>展開 / 收合</span>
+            </button>
+            <div class="accordion-content">
+              <ul>
+                <li><strong>過錳酸鉀（KMnO₄）滴定草酸鈉（Na₂C₂O₄）</strong>：反應式 2MnO₄⁻ + 5C₂O₄²⁻ + 16H⁺ → 2Mn²⁺ + 10CO₂ + 8H₂O。紫紅色 MnO₄⁻ 身兼<strong>自指示劑</strong>，產物 Mn²⁺ 具<strong>自身催化</strong>作用；需加熱並於硫酸酸性下進行，慎防含錳廢液分類回收。</li>
+                <li><strong>碘滴定法（Iodometry）測有效氯（市售漂白劑通常含 1%–5%）</strong>：稱取約 3.8 g Na₂S₂O₃ 溶於 150 mL 蒸餾水，以約 0.10 g（大於 0.10 g）乾燥 KIO₃ 配 50 mL 水、2 g KI 及 2.0 mL 12 M HCl 置於陰暗處 3 分鐘標定（IO₃⁻ + 5I⁻ + 6H⁺ → 3I₂ + 3H₂O）。定量漂白劑 2.0 mL 加 100 mL 水、2 g KI 與 2.0 mL 12 M HCl 避光 3 分鐘，再以 Na₂S₂O₃ 一滴一滴徐徐滴定（I₂ + 2Na₂S₂O₃ → 2NaI + Na₂S₄O₆），變黃時加 5 mL 澱粉液呈藍色，滴至藍黑色消失。</li>
+                <li><strong>有機化合物碳平均氧化數</strong>：依大考中心專文，以電負度分配鍵結電子（C–H 碳較強得 -1、C–C 均分 0、C–O 氧較強碳失 +1/+2），可清楚判別乙醇 → 乙醛 → 乙酸屬於碳氧化數上升的氧化過程。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="worksheet-box" id="ws-m4"></div>
+      </section>
+
+      <!-- MODULE 5: Lesson 8 Electrochemistry & Corrosion -->
+      <section class="module-view" id="view-m5">
+        <div class="think-card" id="think-m5">
+          <button type="button" class="think-toggle" onclick="toggleThink('think-m5')">
+            <span>開始前先想想：如何讓電子改走導線，把化學能變成電能？</span>
+            <span>展開 / 收合</span>
+          </button>
+          <div class="think-body">
+            <p>將氧化劑與還原劑分置於兩個獨立燒杯，以導線與鹽橋連接（Zn | ZnSO₄(aq) || CuSO₄(aq) | Cu），即可構成自發（ΔE⁰ &gt; 0）的化學電池！</p>
+          </div>
+        </div>
+
+        <div class="sim-box">
+          <div class="section-header">
+            <h2>動態視覺化：鋅銅電池（電子流、鹽橋離子）與濃差電池</h2>
+            <span class="kicker">Zn | ZnSO₄(aq) || CuSO₄(aq) | Cu</span>
+          </div>
+          <div class="sim-toolbar">
+            <div class="sim-controls">
+              <button type="button" class="chip-btn is-active" onclick="simControl('m5','play')">播放</button>
+              <button type="button" class="chip-btn" onclick="simControl('m5','pause')">暫停</button>
+              <button type="button" class="chip-btn" onclick="simControl('m5','step')">單步</button>
+              <button type="button" class="chip-btn" onclick="simControl('m5','reset')">重設</button>
+            </div>
+            <div class="sim-controls">
+              <span class="diff-label">速度：</span>
+              <button type="button" class="chip-btn" onclick="setSimSpeed('m5',0.5)">0.5x</button>
+              <button type="button" class="chip-btn is-active" onclick="setSimSpeed('m5',1)">1x</button>
+              <button type="button" class="chip-btn" onclick="setSimSpeed('m5',2)">2x</button>
+            </div>
+          </div>
+          <svg id="svg-m5" class="svg-stage" viewBox="0 0 760 250" aria-label="鋅銅化學電池電子流與鹽橋離子動畫">
+            <rect x="15" y="15" width="730" height="220" rx="12" fill="var(--surface-paper)" stroke="var(--outline-variant)"/>
+            <!-- Left Beaker Zn -->
+            <path d="M55 95 L55 215 L235 215 L235 95" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2"/>
+            <rect x="82" y="65" width="28" height="125" rx="3" fill="var(--data-context)" stroke="var(--outline)" stroke-width="1.8"/>
+            <text x="96" y="130" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-surface)">Zn</text>
+            <text x="145" y="205" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--on-surface)">陽極（負極）ZnSO₄(aq)</text>
+            <!-- Right Beaker Cu -->
+            <path d="M525 95 L525 215 L705 215 L705 95" fill="var(--pastel-sky)" stroke="var(--outline)" stroke-width="2"/>
+            <rect x="650" y="65" width="28" height="125" rx="3" fill="var(--tertiary)" stroke="var(--outline)" stroke-width="1.8"/>
+            <text x="664" y="130" text-anchor="middle" font-size="12" font-weight="700" fill="var(--surface-paper)">Cu</text>
+            <text x="615" y="205" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--on-surface)">陰極（正極）CuSO₄(aq)</text>
+            <!-- Wire & Voltmeter -->
+            <polyline points="96,65 96,35 664,35 664,65" fill="none" stroke="var(--outline)" stroke-width="2.5"/>
+            <circle cx="380" cy="35" r="21" fill="var(--pastel-ochre)" stroke="var(--outline)" stroke-width="2"/>
+            <text x="380" y="39" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-surface)">V / A</text>
+            <!-- Salt Bridge -->
+            <path d="M195 145 L195 85 Q195 72 208 72 L552 72 Q565 72 565 85 L565 145" fill="none" stroke="var(--pastel-sage)" stroke-width="22"/>
+            <path d="M184 145 L184 85 Q184 61 208 61 L552 61 Q576 61 576 85 L576 145 M206 145 L206 85 Q206 83 208 83 L552 83 Q554 83 554 85 L554 145" fill="none" stroke="var(--outline)" stroke-width="1.6"/>
+            <text x="380" y="76" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-surface)">鹽橋 KNO₃（維持電中性）</text>
+            <!-- Animated Electron & Ions -->
+            <g id="m5-electron" transform="translate(130,35)">
+              <circle r="9" fill="var(--tertiary)"/>
+              <text y="3.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--surface-paper)">e⁻</text>
+            </g>
+            <g id="m5-anion" transform="translate(340,72)">
+              <rect x="-18" y="-10" width="36" height="20" rx="6" fill="var(--pastel-rose)" stroke="var(--tertiary)"/>
+              <text y="4" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--tertiary)">NO₃⁻</text>
+            </g>
+            <g id="m5-cation" transform="translate(420,72)">
+              <rect x="-15" y="-10" width="30" height="20" rx="6" fill="var(--pastel-sage)" stroke="var(--secondary)"/>
+              <text y="4" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--secondary)">K⁺</text>
+            </g>
+            <text id="m5-status-txt" x="380" y="135" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-surface)">電子由陽極(Zn)經外導線流向陰極(Cu)</text>
+            <text x="380" y="158" text-anchor="middle" font-size="11.5" fill="var(--on-surface-variant)">鹽橋陰離子移向陽極、陽離子移向陰極</text>
+          </svg>
+          <div class="slider-row">
+            <label for="slider-m5">硫酸銅濃差電池左側 [Cu²⁺]（右側固定 1.0 M）：</label>
+            <input type="range" id="slider-m5" min="10" max="100" step="5" value="10" oninput="onSliderM5(this.value)">
+            <span id="val-m5" class="kicker">0.10 M → 0.0296 V</span>
+          </div>
+          <div class="sim-caption" id="cap-m5">能斯特方程式 E_cell = E⁰_cell − (RT / nF) ln Q。當左側 0.10 M Cu²⁺、右側 1.0 M Cu²⁺ 時，測得電壓 0.0296 V；當兩側濃度相等時（如皆為 0.55 M），電位差降為 0.00 V。</div>
+        </div>
+
+        <div class="accordion-list">
+          <div class="accordion-item is-open">
+            <button type="button" class="accordion-trigger" onclick="toggleAcc(this)">
+              <span>電解競爭放電、電鍍與鋼鐵鏽蝕機制</span>
+              <span>展開 / 收合</span>
+            </button>
+            <div class="accordion-content">
+              <ul>
+                <li><strong>電解電池（非自發 ΔE⁰ &lt; 0）</strong>：外加直流電，陽極接電源正極、陰極接電源負極。惰性電極（Pt 或石墨棒）不參與反應；活性電極自身參與氧化。</li>
+                <li><strong>競爭放電規則（氧化電位 Cu &gt; I⁻ &gt; Fe²⁺ &gt; Hg &gt; Ag &gt; Br⁻ &gt; Cl⁻ &gt; Pt &gt; Au &gt; F⁻）</strong>：陽極含 F⁻、NO₃⁻、SO₄²⁻、MnO₄⁻、ClO₄⁻ 時，水先氧化生成 O₂（2H₂O → O₂ + 4H⁺ + 4e⁻）；陰極若為 IA⁺、IIA²⁺、Al³⁺，水先還原生成 H₂（2H₂O + 2e⁻ → H₂ + 2OH⁻）。</li>
+                <li><strong>鋼鐵鏽蝕與防蝕</strong>：鋼鐵生鏽是微型電化學反應——鐵為陽極失去電子溶解（Fe → Fe²⁺ + 2e⁻），水膜中氧氣為陰極得電子生成 OH⁻；防蝕可塗佈油脂、油漆或無機琺瑯（矽土高溫 800 多度煅燒）。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="worksheet-box" id="ws-m5"></div>
+      </section>
+
+      <!-- MODULE 6: Mastery Quiz & Certificate -->
+      <section class="module-view" id="view-m6">
+        <div class="hand-card is-ochre">
+          <div class="section-header">
+            <h2>學生基本資料（測驗與證書必填）</h2>
+            <span class="kicker">完成後產生專屬證書</span>
+          </div>
+          <div class="grid-2">
+            <div>
+              <label class="input-label" for="stu-name">學生姓名</label>
+              <input type="text" id="stu-name" class="field-input" placeholder="請輸入姓名（例如：王小明）" oninput="saveStudentInfo()">
+            </div>
+            <div>
+              <label class="input-label" for="stu-seat">班級／座號</label>
+              <input type="text" id="stu-seat" class="field-input" placeholder="請輸入座號（例如：高二忠 15 號）" oninput="saveStudentInfo()">
+            </div>
+          </div>
+          <p id="stu-info-warn" class="inline-status" style="margin-top:0.5rem;display:block;"></p>
+        </div>
+
+        <div id="quiz-container"></div>
+
+        <div class="hand-card" id="cert-section">
+          <div class="section-header">
+            <h2>精熟學習成就證書</h2>
+            <button type="button" class="action-btn is-primary" onclick="downloadCertificatePNG()">下載證書 PNG</button>
+          </div>
+          <div class="cert-frame" id="cert-preview">
+            <p class="kicker" style="display:inline-block;">高中化學單元修業認證</p>
+            <h3 style="font-family:var(--font-headline);font-size:1.6rem;margin:0.5rem 0;">氧化還原反應探究完成證書</h3>
+            <p id="cert-body-text" style="font-size:1.05rem;">請先填寫上方「姓名與座號」，並完成本難度所有題目後，即可在此頒發專屬學習證書。</p>
+            <div style="display:flex;justify-content:center;gap:2rem;margin-top:1rem;font-family:var(--font-label);font-size:0.85rem;color:var(--secondary);">
+              <span id="cert-diff-meta">難度：基礎</span>
+              <span id="cert-score-meta">答題進度：0 / 3</span>
+              <span id="cert-date-meta">日期：2026-12-06</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<api-shim></api-shim>
+<script>
+const LESSONS = {
+  m0: { goal: `我能說出氧化還原、酸鹼與沉澱反應的差異並掌握 8 節課學習脈絡`, prompt: `寫下你對「氧化還原反應」最熟悉的一個生活現象，並猜想它涉及誰失去或得到電子：` },
+  m1: { goal: `我能區分狹義／廣義定義，並辨識非氧化還原反應與居家清潔劑風險`, prompt: `請用自己的話說明為什麼「小蘇打加熱」與「鐘乳石形成」不是氧化還原反應？` },
+  m2: { goal: `我能運用六大規則計算氧化數，並依據金屬活性順序判別反應方向`, prompt: `請練習寫出 H₂SO₄ 與 MnO₄⁻ 的氧化數方程式計算過程，並解釋為何鎂粉失火不能用 CO₂ 滅火：` },
+  m3: { goal: `我能運用氧化數法與半反應法平衡離子反應式，並計算自身氧化還原比例`, prompt: `比較「氧化數平衡法」與「半反應平衡法」各適合在什麼題型使用？` },
+  m4: { goal: `我能說明 KMnO₄ 自指示劑與碘滴定變色機制，並計算有機碳平均氧化數`, prompt: `記錄碘滴定測漂白劑有效氯時，為什麼需避光 3 分鐘且要變黃後才加澱粉指示劑？` },
+  m5: { goal: `我能繪出鋅銅電池並標示電子流與鹽橋離子方向，理解濃差電池與鏽蝕`, prompt: `請描述鹽橋中的 K⁺ 與 NO₃⁻ 如何移動以維持電池電中性，並寫出一種鋼鐵防蝕方法：` }
+};
+
+const OX_SAMPLES = [
+  { title: `硫酸分子 (H₂SO₄) 中的硫 (S)`, eq: `(2 × +1) + x + (4 × -2) = 0`, ans: `x = +6`, note: `已知 H = +1、O = -2，中性分子總和為 0` },
+  { title: `過錳酸根 (MnO₄⁻) 中的錳 (Mn)`, eq: `y + (4 × -2) = -1`, ans: `y = +7`, note: `多原子離子所有原子氧化數總和等於淨電荷 -1` },
+  { title: `重鉻酸鉀 (K₂Cr₂O₇) 中的鉻 (Cr)`, eq: `(2 × +1) + (2 × z) + (7 × -2) = 0`, ans: `z = +6`, note: `K 為第 1 族固定 +1，O 為 -2，解得 2z = 12` },
+  { title: `過氧化氫 (H₂O₂) 中的氧 (O)`, eq: `(2 × +1) + (2 × x) = 0`, ans: `x = -1（例外）`, note: `一般氧化物為 -2，但過氧化物中氧為 -1` },
+  { title: `氫化鈉 (NaH) 中的氫 (H)`, eq: `(+1) + x = 0`, ans: `x = -1（例外）`, note: `與金屬形成氫化物時，氫的氧化數為 -1` },
+  { title: `二氟化氧 (OF₂) 中的氧 (O)`, eq: `x + (2 × -1) = 0`, ans: `x = +2（例外）`, note: `氟電負度極高永遠為 -1，故與氟結合時氧為 +2` }
+];
+
+const METALS = [
+  { sym: `K`, note: `鉀：極易失去電子，還原力最強` },
+  { sym: `Na`, note: `鈉：活性極高，可與水劇烈反應` },
+  { sym: `Ca`, note: `鈣：第 2 族活潑金屬` },
+  { sym: `Mg`, note: `鎂：氧化活性大於碳 (Mg > C)，可在 CO₂ 中燃燒` },
+  { sym: `Al`, note: `鋁：氧化活性強，標準狀態常形成緻密氧化膜` },
+  { sym: `C`, note: `碳：非金屬基準，可還原 Zn、Fe 氧化物（高爐煉鐵）` },
+  { sym: `Zn`, note: `鋅：鋅銅電池陽極，氧化電位大於銅` },
+  { sym: `Cr`, note: `鉻：過渡金屬，具多種氧化態` },
+  { sym: `Fe`, note: `鐵：空氣與水膜中易被 O₂ 氧化而生鏽` },
+  { sym: `Sn`, note: `錫：常見金屬還原劑` },
+  { sym: `Pb`, note: `鉛：氧化活性略大於氫` },
+  { sym: `H`, note: `氫：金屬與酸置換氫氣的分界基準` },
+  { sym: `Cu`, note: `銅：不可置換酸中之 H⁺，在鋅銅電池作陰極` },
+  { sym: `Hg`, note: `汞：氧化活性小於氫` },
+  { sym: `Ag`, note: `銀：Cu 可將 Ag⁺ 還原析出成 Ag(s)` },
+  { sym: `Pt`, note: `鉑：惰性電極常用材料，極難被氧化` },
+  { sym: `Au`, note: `金：活性最小，最不易失去電子` }
+];
+
+const BALANCE_DATA = {
+  acid: [
+    `步驟 1｜標出變價原子並平衡數目：C₂O₄²⁻ 含 2 個 C，故右側寫為 2CO₂（MnO₄⁻ → Mn²⁺）`,
+    `步驟 2｜計算氧化數變化：Mn 由 +7 → +2（降 5）；C 由 +3 → +4 共 2 個（升 +1 × 2 = +2）`,
+    `步驟 3｜最小公倍數 10 使升降相等：2MnO₄⁻ + 5C₂O₄²⁻ → 2Mn²⁺ + 10CO₂`,
+    `步驟 4｜酸性以 H⁺ 平衡電荷：左側 2(-1)+5(-2)+x = 右側 2(+2)，解得 x = 16 個 H⁺`,
+    `步驟 5｜以 H₂O 平衡 H 與驗算 O：右側補 8H₂O；左側 O = 8+20 = 28，右側 O = 20+8 = 28！`
+  ],
+  base: [
+    `步驟 1｜自身氧化還原：I₂ 同時變為 I⁻（還原）與 IO₃⁻（氧化），先從產物端分析`,
+    `步驟 2｜計算升降：I₂(0) → I⁻(-1) 降 1；I₂(0) → IO₃⁻(+5) 升 5`,
+    `步驟 3｜升降相等配係數：令 I⁻ 為 5、IO₃⁻ 為 1，右側共 6 個 I，故左側 I₂ 係數為 3`,
+    `步驟 4｜鹼性以 OH⁻ 平衡電荷：x(-1) = 5(-1) + 1(-1)，解得 6 個 OH⁻，右側補 3H₂O`,
+    `步驟 5｜比例計算：氧化劑(→5I⁻)與還原劑(→IO₃⁻)莫耳數比 5:1，氧化劑佔總碘量 83.3%！`
+  ],
+  half: [
+    `步驟 1｜拆解雙半反應：還原 Ce⁴⁺ → Ce³⁺；氧化 Sn²⁺ → Sn⁴⁺`,
+    `步驟 2｜平衡電子電荷：Ce⁴⁺ + e⁻ → Ce³⁺；Sn²⁺ → Sn⁴⁺ + 2e⁻`,
+    `步驟 3｜對齊轉移電子數：將還原半反應乘以 2，使兩式皆轉移 2 個電子`,
+    `步驟 4｜合併並消去電子：2Ce⁴⁺(aq) + Sn²⁺(aq) → 2Ce³⁺(aq) + Sn⁴⁺(aq)`,
+    `步驟 5｜檢查守恆：左側總電荷 +8 + (+2) = +10，右側 +6 + (+4) = +10，完美守恆！`
+  ]
+};
+
+const QUIZ_BANK = [
+  {
+    id: `q1`, level: `basic`,
+    stem: `1. 下列日常生活中的變化，何項不是氧化還原反應？`,
+    options: [`(A) 植物行光合作用`, `(B) 漂白水洗衣服`, `(C) 小蘇打加熱分解`, `(D) 維他命 E 保存食品`],
+    answer: 2,
+    hints: [`想一想：哪一個反應中各元素的氧化數前後完全沒有改變？`, `光合作用、漂白水(NaClO)與抗氧化劑(維他命E)都有電子轉移；加熱碳酸氫鈉（小蘇打）屬於熱分解反應。`],
+    okMsg: `太棒了！你成功辨識出熱分解反應與氧化還原反應的差別。`
+  },
+  {
+    id: `q2`, level: `basic`,
+    stem: `2. 光合作用反應式 6 CO₂ ＋ 6 H₂O → C₆H₁₂O₆ ＋ 6 O₂ 中，何者被還原？`,
+    options: [`(A) CO₂`, `(B) H₂O`, `(C) C₆H₁₂O₆`, `(D) O₂`],
+    answer: 0,
+    hints: [`「被還原」代表反應物中某元素的氧化數下降（獲得電子）。`, `計算反應物 C 在 CO₂ 中的氧化數為 +4，轉變成葡萄糖 C₆H₁₂O₆ 時 C 平均氧化數降至 0。`],
+    okMsg: `完全正確！CO₂ 中的碳氧化數從 +4 降為 0，是獲得電子被還原的對象。`
+  },
+  {
+    id: `q3`, level: `basic`,
+    stem: `3. 下列敘述何者有誤？`,
+    options: [`(A) 鐵生鏽：鐵是還原劑`, `(B) 呼吸作用：葡萄糖是還原劑`, `(C) 洗衣漂白：次氯酸鈉為強氧化劑`, `(D) 竹筷與金針漂白：二氧化硫為氧化劑`],
+    answer: 3,
+    hints: [`回顧「失升氧還」：還原劑本身氧化數上升，用來幫助其他物質還原褪色。`, `二氧化硫 (SO₂) 漂白是利用其還原力，它扮演的是還原劑而非氧化劑。`],
+    okMsg: `觀察敏銳！SO₂ 漂白屬於還原型漂白，因此二氧化硫是還原劑。`
+  },
+  {
+    id: `q4`, level: `advanced`,
+    stem: `4. 日常生活中有不少氧化還原反應，下列何者不是氧化還原反應？`,
+    options: [`(A) 食物加入維他命 C、維他命 E、類胡蘿蔔素避免變質`, `(B) 植物行光合作用`, `(C) 以漂白水漂白紙漿、棉麻纖維`, `(D) 地下洞穴內形成鐘乳石`],
+    answer: 3,
+    hints: [`找找看哪一項屬於碳酸鹽的溶解與沉澱平衡，各原子價數未變？`, `鐘乳石形成是碳酸氫鈣變成碳酸鈣沉澱，Ca(+2)、C(+4)、O(-2)、H(+1) 全程未變。`],
+    okMsg: `精準掌握！鐘乳石形成與離子沉澱、酸鹼中和一樣，不屬於氧化還原。`
+  },
+  {
+    id: `q5`, level: `advanced`,
+    stem: `5. 試求過錳酸根離子 (MnO₄⁻) 中的錳 (Mn) 與重鉻酸鉀 (K₂Cr₂O₇) 中的鉻 (Cr) 之氧化數分別為何？`,
+    options: [`(A) Mn 為 +6，Cr 為 +7`, `(B) Mn 為 +7，Cr 為 +6`, `(C) Mn 為 +7，Cr 為 +7`, `(D) Mn 為 +4，Cr 為 +3`],
+    answer: 1,
+    hints: [`利用「總和守恆」規則：O 設為 -2，K 設為 +1，多原子離子總和等於淨電荷。`, `Mn + 4(-2) = -1 得 Mn = +7；2(+1) + 2Cr + 7(-2) = 0 得 2Cr = 12。`],
+    okMsg: `記帳功力一流！Mn = +7、Cr = +6 計算正確無誤。`
+  },
+  {
+    id: `q6`, level: `challenge`,
+    stem: `6. 碘溶於氫氧化鈉溶液（I₂ ＋ OH⁻ → I⁻ ＋ IO₃⁻ ＋ H₂O）的自身氧化還原反應中，作為氧化劑的碘佔總碘量的百分比為何？`,
+    options: [`(A) 16.7%`, `(B) 50.0%`, `(C) 83.3%`, `(D) 20.0%`],
+    answer: 2,
+    hints: [`先寫出降價（I₂ → I⁻ 降 1，作氧化劑）與升價（I₂ → IO₃⁻ 升 5，作還原劑）的係數比。`, `平衡後得到 5 個 I⁻ 與 1 個 IO₃⁻，氧化劑比例為 5 / (5 + 1) × 100%。`],
+    okMsg: `太厲害了！5:1 的莫耳數比算出 83.3%，完美掌握自身氧化還原計量！`
+  },
+  {
+    id: `q7`, level: `challenge`,
+    stem: `7. 關於鋅銅電池 Zn | ZnSO₄(aq) || CuSO₄(aq) | Cu 與硫酸銅濃差電池，下列敘述何者正確？`,
+    options: [`(A) 鋅銅電池中，鹽橋的陰離子移向陰極（Cu）`, `(B) 濃差電池兩側濃度皆為 0.55 M 時，電壓為 0.0296 V`, `(C) 鋅銅電池陽極為負極，電子流出發生氧化反應`, `(D) 點燃的鎂帶放入 CO₂ 瓶中會立刻熄滅`],
+    answer: 2,
+    hints: [`檢視電池陽極產生陽離子後，鹽橋的哪一種離子需要過去平衡電中性？`, `陽極 Zn 氧化產生 Zn²⁺，故鹽橋陰離子 NO₃⁻ 移向陽極；濃度相等時濃差電池電位為 0.00 V。`],
+    okMsg: `跨單元統整滿分！陽極為負極、電子流出發生氧化反應。`
+  }
+];
+
+let appState = {
+  activeMod: `m0`,
+  difficulty: `basic`,
+  studentName: ``,
+  studentSeat: ``,
+  visited: [`m0`],
+  worksheets: {},
+  quiz: { selected: {}, checked: {}, hintLevel: {} },
+  sims: {
+    m1: { progress: 0, playing: false, speed: 1 },
+    m2: { sampleIdx: 0, metalIdx: 4 },
+    m3: { mode: `acid`, step: 1, playing: false, speed: 1 },
+    m4: { mode: `kmno4`, vol: 25 },
+    m5: { progress: 0, playing: false, speed: 1, conc: 10 }
+  }
+};
+
+let rafIds = { m1: null, m3: null, m5: null };
+let mediaRec = null;
+
+function defaultWS() {
+  return { mode: `text`, text: ``, strokes: [], fileName: ``, voiceNote: `` };
+}
+
+function getWS(mod) {
+  if (!appState.worksheets[mod]) appState.worksheets[mod] = defaultWS();
+  return appState.worksheets[mod];
+}
+
+function buildWorkSheetsUI() {
+  Object.keys(LESSONS).forEach(mod => {
+    const box = document.getElementById(`ws-${mod}`);
+    if (!box) return;
+    const ws = getWS(mod);
+    box.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;">
+        <strong>我的筆記與多元表達工作區</strong>
+        <span class="kicker">UDL 多元作答模式</span>
+      </div>
+      <p style="margin:0.4rem 0;font-size:0.9rem;">${LESSONS[mod].prompt}</p>
+      <div class="mode-tabs" role="group" aria-label="作答方式選擇">
+        <button type="button" class="chip-btn ${ws.mode==='text'?'is-active':''}" onclick="setWSMode('${mod}','text')">打字輸入</button>
+        <button type="button" class="chip-btn ${ws.mode==='draw'?'is-active':''}" onclick="setWSMode('${mod}','draw')">畫圖／手繪板</button>
+        <button type="button" class="chip-btn ${ws.mode==='file'?'is-active':''}" onclick="setWSMode('${mod}','file')">上傳檔案／照片</button>
+        <button type="button" class="chip-btn ${ws.mode==='voice'?'is-active':''}" onclick="setWSMode('${mod}','voice')">錄音／當面說</button>
+      </div>
+      <div id="wsp-text-${mod}" style="display:${ws.mode==='text'?'block':'none'}">
+        <label class="input-label" for="ta-${mod}">輸入想法（會隨字數自動長高）</label>
+        <textarea id="ta-${mod}" class="auto-textarea" placeholder="在此輸入你的推論與化學筆記…">${escapeHTML(ws.text)}</textarea>
+      </div>
+      <div id="wsp-draw-${mod}" class="draw-area ${ws.mode==='draw'?'is-visible':''}">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.4rem;">
+          <span style="font-size:0.84rem;color:var(--on-surface-variant);">在下方紙面繪製裝置圖或電子轉移箭頭</span>
+          <button type="button" class="chip-btn" onclick="clearSketch('${mod}')">清除重畫</button>
+        </div>
+        <canvas id="cvs-${mod}" class="sketch-canvas" width="680" height="170"></canvas>
+      </div>
+      <div id="wsp-file-${mod}" style="display:${ws.mode==='file'?'block':'none'}">
+        <label class="input-label" for="file-${mod}">選擇作業照片或實驗筆記檔案</label>
+        <input type="file" id="file-${mod}" class="field-input" onchange="handleFilePick('${mod}', this)">
+        <p id="file-info-${mod}" class="inline-status">${ws.fileName ? `已選取檔案：${escapeHTML(ws.fileName)}` : `尚未選取檔案`}</p>
+      </div>
+      <div id="wsp-voice-${mod}" style="display:${ws.mode==='voice'?'block':'none'}">
+        <div style="display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center;">
+          <button type="button" class="chip-btn" onclick="toggleVoice('${mod}')">嘗試麥克風錄音</button>
+          <button type="button" class="chip-btn" onclick="markOralDone('${mod}')">標記為「已當面口頭回答」</button>
+          <span id="voice-st-${mod}" class="inline-status">${escapeHTML(ws.voiceNote || `可錄製語音備忘或向老師口頭說明`)}</span>
+        </div>
+      </div>
+    `;
+    const ta = document.getElementById(`ta-${mod}`);
+    if (ta) {
+      autoGrow(ta);
+      ta.addEventListener(`input`, function() {
+        autoGrow(this);
+        getWS(mod).text = this.value;
+        markVisited(mod);
+        persistState();
+      });
+    }
+    initSketchCanvas(mod);
+  });
+}
+
+function escapeHTML(str) {
+  return String(str || ``).replace(/&/g, `&amp;`).replace(/</g, `&lt;`).replace(/>/g, `&gt;`).replace(/"/g, `&quot;`);
+}
+
+function autoGrow(el) {
+  if (!el) return;
+  el.style.height = `auto`;
+  el.style.height = Math.max(74, el.scrollHeight) + `px`;
+}
+
+function setWSMode(mod, mode) {
+  getWS(mod).mode = mode;
+  buildWorkSheetsUI();
+  persistState();
+}
+
+function initSketchCanvas(mod) {
+  const cvs = document.getElementById(`cvs-${mod}`);
+  if (!cvs || typeof cvs.getContext !== `function`) return;
+  const ctx = cvs.getContext(`2d`);
+  if (!ctx) return;
+  redrawSketch(mod);
+  let drawing = false;
+  let currentPath = [];
+  function pos(e) {
+    const r = cvs.getBoundingClientRect();
+    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+    const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+    return [
+      Math.round((clientX - r.left) * (cvs.width / (r.width || 1))),
+      Math.round((clientY - r.top) * (cvs.height / (r.height || 1)))
+    ];
+  }
+  cvs.onpointerdown = function(e) {
+    drawing = true;
+    currentPath = [pos(e)];
+  };
+  cvs.onpointermove = function(e) {
+    if (!drawing) return;
+    const p = pos(e);
+    const prev = currentPath[currentPath.length - 1];
+    ctx.strokeStyle = `#1c1b18`;
+    ctx.lineWidth = 2.2;
+    ctx.lineCap = `round`;
+    ctx.beginPath();
+    ctx.moveTo(prev[0], prev[1]);
+    ctx.lineTo(p[0], p[1]);
+    ctx.stroke();
+    currentPath.push(p);
+  };
+  cvs.onpointerup = cvs.onpointerleave = function() {
+    if (!drawing) return;
+    drawing = false;
+    if (currentPath.length > 1) {
+      getWS(mod).strokes.push(currentPath);
+      markVisited(mod);
+      persistState();
+    }
+  };
+}
+
+function redrawSketch(mod) {
+  const cvs = document.getElementById(`cvs-${mod}`);
+  if (!cvs || typeof cvs.getContext !== `function`) return;
+  const ctx = cvs.getContext(`2d`);
+  if (!ctx) return;
+  ctx.clearRect(0, 0, cvs.width, cvs.height);
+  ctx.strokeStyle = `#1c1b18`;
+  ctx.lineWidth = 2.2;
+  ctx.lineCap = `round`;
+  (getWS(mod).strokes || []).forEach(path => {
+    if (path.length < 2) return;
+    ctx.beginPath();
+    ctx.moveTo(path[0][0], path[0][1]);
+    for (let i = 1; i < path.length; i++) ctx.lineTo(path[i][0], path[i][1]);
+    ctx.stroke();
+  });
+}
+
+function clearSketch(mod) {
+  getWS(mod).strokes = [];
+  redrawSketch(mod);
+  persistState();
+}
+
+function handleFilePick(mod, input) {
+  const f = input.files && input.files[0];
+  if (!f) return;
+  getWS(mod).fileName = `${f.name} (${Math.round(f.size / 1024)} KB)`;
+  const info = document.getElementById(`file-info-${mod}`);
+  if (info) info.textContent = `已選取檔案：${getWS(mod).fileName}`;
+  markVisited(mod);
+  persistState();
+}
+
+function toggleVoice(mod) {
+  const st = document.getElementById(`voice-st-${mod}`);
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    getWS(mod).voiceNote = `瀏覽器預覽沙盒未開啟麥克風權限，可改用「已當面口頭回答」或文字紀錄。`;
+    if (st) st.textContent = getWS(mod).voiceNote;
+    persistState();
+    return;
+  }
+  if (mediaRec && mediaRec.state === `recording`) {
+    mediaRec.stop();
+    return;
+  }
+  navigator.mediaDevices.getUserMedia({ audio: true }).then(stream => {
+    mediaRec = new MediaRecorder(stream);
+    mediaRec.onstop = () => {
+      stream.getTracks().forEach(t => t.stop());
+      getWS(mod).voiceNote = `已完成語音口說錄製（${new Date().toLocaleTimeString()}）`;
+      if (st) st.textContent = getWS(mod).voiceNote;
+      markVisited(mod);
+      persistState();
+    };
+    mediaRec.start();
+    if (st) st.textContent = `錄音中…再次點擊按鈕即可結束`;
+  }).catch(() => {
+    getWS(mod).voiceNote = `無法存取麥克風，已可改採當面口頭回答。`;
+    if (st) st.textContent = getWS(mod).voiceNote;
+    persistState();
+  });
+}
+
+function markOralDone(mod) {
+  getWS(mod).voiceNote = `已於課堂當面口頭說明概念（學生自評確認）`;
+  const st = document.getElementById(`voice-st-${mod}`);
+  if (st) st.textContent = getWS(mod).voiceNote;
+  markVisited(mod);
+  persistState();
+}
+
+/* Navigation & Progress */
+function switchModule(mod) {
+  appState.activeMod = mod;
+  document.querySelectorAll(`.nav-item`).forEach(btn => {
+    btn.classList.toggle(`is-active`, btn.dataset.mod === mod);
+  });
+  document.querySelectorAll(`.module-view`).forEach(sec => {
+    sec.classList.toggle(`is-active`, sec.id === `view-${mod}`);
+  });
+  const goalEl = document.getElementById(`goal-text`);
+  if (goalEl) {
+    goalEl.textContent = LESSONS[mod] ? LESSONS[mod].goal : `我能完成氧化還原綜合測驗並自我檢核`;
+  }
+  markVisited(mod);
+  const dp = document.getElementById(`detail-panel`);
+  if (dp) dp.scrollTop = 0;
+  persistState();
+}
+
+function markVisited(mod) {
+  if (!appState.visited.includes(mod)) appState.visited.push(mod);
+  updateProgressUI();
+}
+
+function updateProgressUI() {
+  const mods = [`m0`, `m1`, `m2`, `m3`, `m4`, `m5`, `m6`];
+  let doneCount = 0;
+  mods.forEach(m => {
+    const el = document.getElementById(`st-${m}`);
+    const isDone = m === `m6` ? isQuizAllChecked() : appState.visited.includes(m);
+    if (isDone) doneCount++;
+    if (el) {
+      el.classList.toggle(`is-done`, isDone);
+      el.textContent = isDone ? `✓` : `○`;
+    }
+  });
+  const pct = Math.round((doneCount / mods.length) * 100);
+  const fill = document.getElementById(`progress-fill`);
+  const lbl = document.getElementById(`progress-label`);
+  if (fill) fill.style.width = `${pct}%`;
+  if (lbl) lbl.textContent = `${pct}% (${doneCount}/${mods.length})`;
+}
+
+function toggleThink(id) {
+  const el = document.getElementById(id);
+  if (el) el.classList.toggle(`is-open`);
+}
+
+function toggleAcc(btn) {
+  if (!btn || !btn.parentElement) return;
+  btn.parentElement.classList.toggle(`is-open`);
+}
+
+function setDifficulty(diff) {
+  appState.difficulty = diff;
+  document.querySelectorAll(`[data-diff]`).forEach(b => {
+    b.classList.toggle(`is-active`, b.dataset.diff === diff);
+  });
+  renderQuiz();
+  updateCertificate();
+  persistState();
+}
+
+/* Simulation 1: Zn + Cu2+ */
+function renderSimM1(p) {
+  const prog = Math.max(0, Math.min(100, Number(p)));
+  appState.sims.m1.progress = prog;
+  const znAtom = document.getElementById(`m1-zn-atom`);
+  const cuIon = document.getElementById(`m1-cu-ion`);
+  const e1 = document.getElementById(`m1-e1`);
+  const e2 = document.getElementById(`m1-e2`);
+  const coat = document.getElementById(`m1-cu-coat`);
+  const lbl = document.getElementById(`m1-stage-label`);
+  const val = document.getElementById(`val-m1`);
+  const sl = document.getElementById(`slider-m1`);
+  if (sl && Number(sl.value) !== Math.round(prog)) sl.value = Math.round(prog);
+  if (val) val.textContent = `${Math.round(prog)}%`;
+  const t = prog / 100;
+  if (znAtom) znAtom.setAttribute(`transform`, `translate(${193 + t * 65}, ${125 - Math.sin(t * Math.PI) * 32})`);
+  if (cuIon) cuIon.setAttribute(`transform`, `translate(${305 - t * 112}, ${125 + Math.sin(t * Math.PI) * 20})`);
+  if (e1) {
+    e1.setAttribute(`opacity`, prog > 10 && prog < 90 ? `1` : `0`);
+    e1.setAttribute(`transform`, `translate(${205 + t * 80}, ${112 - Math.sin(t * Math.PI) * 18})`);
+  }
+  if (e2) {
+    e2.setAttribute(`opacity`, prog > 10 && prog < 90 ? `1` : `0`);
+    e2.setAttribute(`transform`, `translate(${205 + t * 80}, ${138 + Math.sin(t * Math.PI) * 18})`);
+  }
+  if (coat) coat.setAttribute(`opacity`, String(Math.min(1, t * 1.2)));
+  if (lbl) {
+    if (prog < 30) lbl.textContent = `階段 1：Zn(0) 準備失去 2 個電子`;
+    else if (prog < 75) lbl.textContent = `階段 2：2e⁻ 直接轉移給水中 Cu²⁺`;
+    else lbl.textContent = `階段 3：形成 Zn²⁺ 溶入水中，銅析出附著於鋅片`;
+  }
+}
+
+function onSliderM1(val) {
+  appState.sims.m1.playing = false;
+  renderSimM1(val);
+}
+
+/* Simulation 2: Oxidation Number & Metal Activity */
+function selectOxSample(idx) {
+  appState.sims.m2.sampleIdx = idx;
+  const btns = document.querySelectorAll(`#view-m2 .sim-controls .chip-btn`);
+  btns.forEach((b, i) => b.classList.toggle(`is-active`, i === idx));
+  renderSimM2();
+}
+
+function renderSimM2() {
+  const s = OX_SAMPLES[appState.sims.m2.sampleIdx] || OX_SAMPLES[0];
+  const svg = document.getElementById(`svg-m2`);
+  if (!svg) return;
+  svg.innerHTML = `
+    <rect x="20" y="18" width="720" height="184" rx="12" fill="#faf8f3" stroke="#d2cbbd"/>
+    <text x="45" y="54" font-size="16" font-weight="700" fill="#1c1b18">${escapeHTML(s.title)}</text>
+    <rect x="45" y="72" width="430" height="58" rx="8" fill="#ebe6db" stroke="#1c1b18" stroke-width="1.5"/>
+    <text x="64" y="106" font-size="16" font-weight="600" fill="#1c1b18">${escapeHTML(s.eq)}</text>
+    <rect x="495" y="72" width="215" height="58" rx="8" fill="#dce7da" stroke="#4a5d46" stroke-width="1.8"/>
+    <text x="602" y="107" text-anchor="middle" font-size="18" font-weight="700" fill="#1c1b18">${escapeHTML(s.ans)}</text>
+    <text x="45" y="164" font-size="13" fill="#5e5a51">規則依據：${escapeHTML(s.note)}</text>
+  `;
+}
+
+function onSliderM2(val) {
+  const idx = Number(val);
+  appState.sims.m2.metalIdx = idx;
+  const m = METALS[idx] || METALS[0];
+  const el = document.getElementById(`val-m2`);
+  const cap = document.getElementById(`cap-m2`);
+  if (el) el.textContent = `${m.sym}（第 ${idx + 1} 位）`;
+  if (cap) cap.textContent = `${m.note}。完整順序：K > Na > Ca > Mg > Al > C > Zn > Cr > Fe > Sn > Pb > H > Cu > Hg > Ag > Pt > Au。`;
+}
+
+/* Simulation 3: Balancing Steps */
+function setBalanceMode(mode) {
+  appState.sims.m3.mode = mode;
+  appState.sims.m3.step = 1;
+  appState.sims.m3.playing = false;
+  const map = { acid: 0, base: 1, half: 2 };
+  const btns = document.querySelectorAll(`#view-m3 .sim-toolbar .sim-controls:first-child .chip-btn`);
+  btns.forEach((b, i) => b.classList.toggle(`is-active`, i === map[mode]));
+  renderSimM3(1);
+}
+
+function renderSimM3(step) {
+  const s = Math.max(1, Math.min(5, Math.round(Number(step))));
+  appState.sims.m3.step = s;
+  const sl = document.getElementById(`slider-m3`);
+  const val = document.getElementById(`val-m3`);
+  const cap = document.getElementById(`cap-m3`);
+  const svg = document.getElementById(`svg-m3`);
+  if (sl && Number(sl.value) !== s) sl.value = s;
+  if (val) val.textContent = `步驟 ${s} / 5`;
+  const mode = appState.sims.m3.mode;
+  const texts = BALANCE_DATA[mode] || BALANCE_DATA.acid;
+  if (cap) cap.textContent = texts[s - 1];
+  if (!svg) return;
+  const eqStages = {
+    acid: [
+      `MnO₄⁻ + C₂O₄²⁻ → Mn²⁺ + 2CO₂`,
+      `Mn(+7→+2: -5) ｜ 2C(+3→+4: +2)`,
+      `2MnO₄⁻ + 5C₂O₄²⁻ → 2Mn²⁺ + 10CO₂`,
+      `2MnO₄⁻ + 5C₂O₄²⁻ + 16H⁺ → 2Mn²⁺ + 10CO₂`,
+      `2MnO₄⁻ + 5C₂O₄²⁻ + 16H⁺ → 2Mn²⁺ + 10CO₂ + 8H₂O`
+    ],
+    base: [
+      `I₂ + OH⁻ → I⁻ + IO₃⁻`,
+      `I₂(0) → I⁻(-1, 降1) ｜ I₂(0) → IO₃⁻(+5, 升5)`,
+      `3I₂ + OH⁻ → 5I⁻ + IO₃⁻`,
+      `3I₂ + 6OH⁻ → 5I⁻ + IO₃⁻ + 3H₂O`,
+      `氧化劑：還原劑 = 5 : 1（氧化劑佔 83.3%）`
+    ],
+    half: [
+      `Ce⁴⁺ → Ce³⁺ ｜ Sn²⁺ → Sn⁴⁺`,
+      `Ce⁴⁺ + e⁻ → Ce³⁺ ｜ Sn²⁺ → Sn⁴⁺ + 2e⁻`,
+      `2Ce⁴⁺ + 2e⁻ → 2Ce³⁺ ｜ Sn²⁺ → Sn⁴⁺ + 2e⁻`,
+      `2Ce⁴⁺(aq) + Sn²⁺(aq) → 2Ce³⁺(aq) + Sn⁴⁺(aq)`,
+      `總電荷：左 +10 ＝ 右 +10（平衡完成）`
+    ]
+  };
+  let rows = ``;
+  for (let i = 0; i < 5; i++) {
+    const active = i + 1 === s;
+    const done = i + 1 < s;
+    const fill = active ? `#dce7da` : done ? `#ebe6db` : `#faf8f3`;
+    const stroke = active ? `#9e3b2b` : `#d2cbbd`;
+    rows += `
+      <rect x="28" y="${18 + i * 41}" width="704" height="34" rx="7" fill="${fill}" stroke="${stroke}" stroke-width="${active?2:1}"/>
+      <text x="44" y="${40 + i * 41}" font-size="13" font-weight="${active?700:500}" fill="#1c1b18">第 ${i + 1} 步｜${escapeHTML(eqStages[mode][i])}</text>
+    `;
+  }
+  svg.innerHTML = rows;
+}
+
+function onSliderM3(val) {
+  appState.sims.m3.playing = false;
+  renderSimM3(val);
+}
+
+/* Simulation 4: Titration */
+function setTitrationMode(mode) {
+  appState.sims.m4.mode = mode;
+  const btns = document.querySelectorAll(`#view-m4 .sim-controls .chip-btn`);
+  btns[0].classList.toggle(`is-active`, mode === `kmno4`);
+  btns[1].classList.toggle(`is-active`, mode === `iodine`);
+  renderSimM4(appState.sims.m4.vol);
+}
+
+function onSliderM4(val) {
+  renderSimM4(val);
+}
+
+function renderSimM4(val) {
+  const v = Number(val);
+  appState.sims.m4.vol = v;
+  const lbl = document.getElementById(`val-m4`);
+  const cap = document.getElementById(`cap-m4`);
+  const svg = document.getElementById(`svg-m4`);
+  if (lbl) lbl.textContent = `${v}% 當量`;
+  const mode = appState.sims.m4.mode;
+  let flaskColor = `#faf8f3`;
+  let status = ``;
+  if (mode === `kmno4`) {
+    if (v < 98) { flaskColor = `#f5f2eb`; status = `滴定中：MnO₄⁻ 被 C₂O₄²⁻ 還原成無色 Mn²⁺，溶液維持澄清無色`; }
+    else if (v <= 103) { flaskColor = `#f0d4dc`; status = `到達當量點（100%）：過量一滴即呈現淡粉紅色，維持 30 秒不褪色！`; }
+    else { flaskColor = `#c47295`; status = `超過當量點：溶液中留存過量紫紅色 MnO₄⁻`; }
+    if (cap) cap.textContent = `過錳酸鉀（自指示劑）滴定草酸鈉：${status}`;
+  } else {
+    if (v < 70) { flaskColor = `#b8732a`; status = `滴定前期：I₂ 濃度仍高，呈深棕褐色，尚未加入澱粉指示劑`; }
+    else if (v < 98) { flaskColor = `#40507a`; status = `溶液明顯變淡黃後加入 5 mL 澱粉液，形成深藍黑色錯合物，繼續徐徐滴入 Na₂S₂O₃`; }
+    else { flaskColor = `#f7f5ef`; status = `到達終點（≥100%）：藍黑色瞬間消失變為無色澄清液，可計算有效氯 % Cl₂！`; }
+    if (cap) cap.textContent = `碘滴定法（澱粉指示劑）：${status}`;
+  }
+  if (!svg) return;
+  svg.innerHTML = `
+    <rect x="20" y="15" width="720" height="210" rx="12" fill="#faf8f3" stroke="#d2cbbd"/>
+    <!-- Burette -->
+    <rect x="195" y="25" width="22" height="90" fill="#ebe6db" stroke="#1c1b18" stroke-width="1.8"/>
+    <rect x="197" y="${27 + (v / 120) * 70}" width="18" height="${86 - (v / 120) * 70}" fill="${mode==='kmno4'?'#9b4571':'#dce6ee'}"/>
+    <circle cx="206" cy="126" r="4" fill="${mode==='kmno4'?'#9b4571':'#3d5a73'}"/>
+    <!-- Conical Flask -->
+    <path d="M188 135 L224 135 L260 205 Q264 214 252 214 L160 214 Q148 214 152 205 Z" fill="${flaskColor}" stroke="#1c1b18" stroke-width="2"/>
+    <rect x="310" y="40" width="400" height="160" rx="10" fill="#ebe6db" stroke="#1c1b18" stroke-width="1.5"/>
+    <text x="330" y="72" font-size="14" font-weight="700" fill="#1c1b18">${mode==='kmno4'?'KMnO₄ 標定草酸鈉':'碘滴定測漂白劑有效氯'}</text>
+    <text x="330" y="98" font-size="12.5" fill="#4a5d46">${mode==='kmno4'?'2MnO₄⁻ + 5C₂O₄²⁻ + 16H⁺ → 2Mn²⁺ + 10CO₂ + 8H₂O':'I₂(aq) + 2Na₂S₂O₃(aq) → 2NaI(aq) + Na₂S₄O₆(aq)'}</text>
+    <text x="330" y="136" font-size="12.5" font-weight="600" fill="#1c1b18">目前滴定進度：${v}%</text>
+    <text x="330" y="164" font-size="12" fill="#5e5a51">${escapeHTML(status.slice(0, 32))}</text>
+    <text x="330" y="182" font-size="12" fill="#5e5a51">${escapeHTML(status.slice(32))}</text>
+  `;
+}
+
+/* Simulation 5: Galvanic Cell & Concentration Cell */
+function renderSimM5(p) {
+  const prog = Math.max(0, Math.min(100, Number(p)));
+  appState.sims.m5.progress = prog;
+  const t = prog / 100;
+  const el = document.getElementById(`m5-electron`);
+  const an = document.getElementById(`m5-anion`);
+  const ca = document.getElementById(`m5-cation`);
+  if (el) el.setAttribute(`transform`, `translate(${96 + t * 568}, 35)`);
+  if (an) an.setAttribute(`transform`, `translate(${340 - t * 130}, 72)`);
+  if (ca) ca.setAttribute(`transform`, `translate(${420 + t * 130}, 72)`);
+}
+
+function onSliderM5(val) {
+  const cLeft = Number(val) / 100;
+  appState.sims.m5.conc = Number(val);
+  // Nernst at 25C: E = (0.0592 / 2) * log10(1.0 / cLeft)
+  const eVal = Math.max(0, 0.0296 * Math.log10(1.0 / cLeft));
+  const lbl = document.getElementById(`val-m5`);
+  const cap = document.getElementById(`cap-m5`);
+  if (lbl) lbl.textContent = `${cLeft.toFixed(2)} M → ${eVal.toFixed(4)} V`;
+  if (cap) {
+    cap.textContent = cLeft >= 0.99
+      ? `兩側濃度相等（皆為 1.00 M）時，反應商數 Q = 1，電池電位差降為 0.00 V。`
+      : `濃差電池：左側 ${cLeft.toFixed(2)} M Cu²⁺、右側 1.00 M Cu²⁺，濃度高的一端電位較高，計算電動勢約 ${eVal.toFixed(4)} V（當左側 0.10 M 時為 0.0296 V）。`;
+  }
+}
+
+/* Shared Animation Loop Controls */
+function simControl(simId, cmd) {
+  const st = appState.sims[simId];
+  if (!st) return;
+  if (cmd === `play`) {
+    st.playing = true;
+    runSimLoop(simId);
+  } else if (cmd === `pause`) {
+    st.playing = false;
+    if (rafIds[simId]) cancelAnimationFrame(rafIds[simId]);
+  } else if (cmd === `step`) {
+    st.playing = false;
+    if (simId === `m3`) {
+      const next = st.step >= 5 ? 1 : st.step + 1;
+      renderSimM3(next);
+    } else if (simId === `m1`) {
+      renderSimM1((st.progress + 20) % 105);
+    } else if (simId === `m5`) {
+      renderSimM5((st.progress + 20) % 105);
+    }
+  } else if (cmd === `reset`) {
+    st.playing = false;
+    if (rafIds[simId]) cancelAnimationFrame(rafIds[simId]);
+    if (simId === `m3`) renderSimM3(1);
+    if (simId === `m1`) renderSimM1(0);
+    if (simId === `m5`) renderSimM5(0);
+  }
+}
+
+function setSimSpeed(simId, spd) {
+  if (!appState.sims[simId]) return;
+  appState.sims[simId].speed = spd;
+  const view = document.getElementById(`view-${simId}`);
+  if (view) {
+    const btns = view.querySelectorAll(`.sim-toolbar .chip-btn`);
+    btns.forEach(b => {
+      if (b.textContent.endsWith(`x`)) b.classList.toggle(`is-active`, b.textContent === `${spd}x`);
+    });
+  }
+}
+
+function runSimLoop(simId) {
+  if (rafIds[simId]) cancelAnimationFrame(rafIds[simId]);
+  let last = performance.now();
+  let acc = 0;
+  function tick(now) {
+    const st = appState.sims[simId];
+    if (!st || !st.playing) return;
+    const dt = (now - last) / 1000;
+    last = now;
+    if (simId === `m3`) {
+      acc += dt * st.speed;
+      if (acc >= 1.4) {
+        acc = 0;
+        renderSimM3(st.step >= 5 ? 1 : st.step + 1);
+      }
+    } else if (simId === `m1`) {
+      renderSimM1((st.progress + dt * 28 * st.speed) % 100);
+    } else if (simId === `m5`) {
+      renderSimM5((st.progress + dt * 32 * st.speed) % 100);
+    }
+    rafIds[simId] = requestAnimationFrame(tick);
+  }
+  rafIds[simId] = requestAnimationFrame(tick);
+}
+
+/* Quiz Engine */
+function getActiveQuestions() {
+  if (appState.difficulty === `basic`) return QUIZ_BANK.slice(0, 3);
+  if (appState.difficulty === `advanced`) return QUIZ_BANK.slice(0, 5);
+  return QUIZ_BANK;
+}
+
+function isQuizAllChecked() {
+  const qs = getActiveQuestions();
+  return qs.length > 0 && qs.every(q => appState.quiz.checked[q.id] === true);
+}
+
+function renderQuiz() {
+  const container = document.getElementById(`quiz-container`);
+  if (!container) return;
+  const qs = getActiveQuestions();
+  container.innerHTML = qs.map(q => {
+    const sel = appState.quiz.selected[q.id];
+    const chk = appState.quiz.checked[q.id];
+    const hl = appState.quiz.hintLevel[q.id] || 0;
+    const isOk = chk && sel === q.answer;
+    return `
+      <div class="quiz-card">
+        <p style="margin:0 0 0.5rem;font-weight:600;">${escapeHTML(q.stem)}</p>
+        <div class="quiz-options">
+          ${q.options.map((opt, idx) => {
+            let cls = `quiz-opt`;
+            if (sel === idx) cls += ` is-selected`;
+            if (chk && sel === idx) cls += (idx === q.answer ? ` is-correct` : ` is-wrong`);
+            return `<button type="button" class="${cls}" onclick="selectOption('${q.id}', ${idx})">${escapeHTML(opt)}</button>`;
+          }).join(``)}
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center;">
+          <button type="button" class="chip-btn is-active" onclick="checkQuestion('${q.id}')">檢查答案</button>
+          <button type="button" class="chip-btn" onclick="revealHint('${q.id}')">給我提示（${hl}/2）</button>
+        </div>
+        <div class="hint-box ${hl>=1?'is-visible':''}"><strong>提示第 1 層：</strong>${escapeHTML(q.hints[0])}</div>
+        <div class="hint-box ${hl>=2?'is-visible':''}"><strong>提示第 2 層：</strong>${escapeHTML(q.hints[1])}</div>
+        <div class="feedback-pill ${chk?'is-visible':''} ${isOk?'is-ok':'is-try'}">
+          ${chk ? (isOk ? escapeHTML(q.okMsg) : `再想想看喔！可以先點上方「給我提示」追蹤氧化數或電子流向，重新選擇後再檢核。`) : ``}
+        </div>
+      </div>
+    `;
+  }).join(``);
+  updateProgressUI();
+}
+
+function selectOption(qid, idx) {
+  appState.quiz.selected[qid] = idx;
+  appState.quiz.checked[qid] = false;
+  renderQuiz();
+  persistState();
+}
+
+function checkQuestion(qid) {
+  const name = (document.getElementById(`stu-name`) || {}).value || ``;
+  const seat = (document.getElementById(`stu-seat`) || {}).value || ``;
+  const warn = document.getElementById(`stu-info-warn`);
+  if (!name.trim() || !seat.trim()) {
+    if (warn) warn.textContent = `請先在上方填寫「學生姓名」與「班級／座號」，再進行作答檢核！`;
+    return;
+  }
+  if (warn) warn.textContent = `已記錄學生：${name}（${seat}）`;
+  if (appState.quiz.selected[qid] === undefined) {
+    if (warn) warn.textContent = `請先點選一個選項再按「檢查答案」。`;
+    return;
+  }
+  appState.quiz.checked[qid] = true;
+  renderQuiz();
+  updateCertificate();
+  persistState();
+}
+
+function revealHint(qid) {
+  const cur = appState.quiz.hintLevel[qid] || 0;
+  appState.quiz.hintLevel[qid] = Math.min(2, cur + 1);
+  renderQuiz();
+  persistState();
+}
+
+function saveStudentInfo() {
+  const n = document.getElementById(`stu-name`);
+  const s = document.getElementById(`stu-seat`);
+  appState.studentName = n ? n.value.trim() : ``;
+  appState.studentSeat = s ? s.value.trim() : ``;
+  updateCertificate();
+  persistState();
+}
+
+function updateCertificate() {
+  const qs = getActiveQuestions();
+  const checkedCount = qs.filter(q => appState.quiz.checked[q.id]).length;
+  const correctCount = qs.filter(q => appState.quiz.checked[q.id] && appState.quiz.selected[q.id] === q.answer).length;
+  const diffLabel = appState.difficulty === `basic` ? `基礎` : appState.difficulty === `advanced` ? `進階` : `挑戰`;
+  const dm = document.getElementById(`cert-diff-meta`);
+  const sm = document.getElementById(`cert-score-meta`);
+  const body = document.getElementById(`cert-body-text`);
+  if (dm) dm.textContent = `難度：${diffLabel}`;
+  if (sm) sm.textContent = `答題進度：${checkedCount} / ${qs.length}（答對 ${correctCount} 題）`;
+  if (body) {
+    if (appState.studentName && appState.studentSeat && checkedCount === qs.length) {
+      body.innerHTML = `茲證明 <strong>${escapeHTML(appState.studentName)}</strong>（座號：<strong>${escapeHTML(appState.studentSeat)}</strong>）完成「高中化學氧化還原反應」${diffLabel}等級精熟評量，答對 <strong>${correctCount} / ${qs.length}</strong> 題，表現優異！`;
+    } else {
+      body.textContent = `請先填寫上方「姓名與座號」，並完成本難度所有題目（${checkedCount}/${qs.length}）後，即可在此頒發專屬學習證書。`;
+    }
+  }
+}
+
+/* Downloads: Certificate PNG, Worksheet PNG, Worksheet HTML, Worksheet PDF */
+function safeToDataUrl(canvas, mime, quality) {
+  if (!canvas || typeof canvas.toDataURL !== `function`) return null;
+  try {
+    const res = quality !== undefined ? canvas.toDataURL(mime, quality) : canvas.toDataURL(mime);
+    return typeof res === `string` && res.includes(`,`) ? res : null;
+  } catch (e) {
+    return null;
+  }
+}
+
+function triggerDownloadFallback(blob, filename) {
+  if (!blob || typeof URL === `undefined` || typeof URL.createObjectURL !== `function`) return;
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement(`a`);
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function showExportMsg(txt) {
+  const el = document.getElementById(`export-msg`);
+  if (el) el.textContent = txt;
+}
+
+function downloadCertificatePNG() {
+  const qs = getActiveQuestions();
+  const checkedCount = qs.filter(q => appState.quiz.checked[q.id]).length;
+  const correctCount = qs.filter(q => appState.quiz.checked[q.id] && appState.quiz.selected[q.id] === q.answer).length;
+  const name = appState.studentName || `未填姓名`;
+  const seat = appState.studentSeat || `未填座號`;
+  const diffLabel = appState.difficulty === `basic` ? `基礎` : appState.difficulty === `advanced` ? `進階` : `挑戰`;
+
+  const c = document.createElement(`canvas`);
+  c.width = 1100;
+  c.height = 760;
+  const ctx = typeof c.getContext === `function` ? c.getContext(`2d`) : null;
+  if (!ctx) {
+    showExportMsg(`瀏覽器環境不支援 Canvas 匯出`);
+    return;
+  }
+  ctx.fillStyle = `#f4f1ea`;
+  ctx.fillRect(0, 0, c.width, c.height);
+  ctx.strokeStyle = `#1c1b18`;
+  ctx.lineWidth = 6;
+  ctx.strokeRect(28, 28, c.width - 56, c.height - 56);
+  ctx.lineWidth = 2;
+  ctx.strokeRect(42, 42, c.width - 84, c.height - 84);
+  ctx.fillStyle = `#dce7da`;
+  ctx.fillRect(72, 72, c.width - 144, 96);
+  ctx.fillStyle = `#1c1b18`;
+  ctx.font = `bold 38px "Noto Sans TC", sans-serif`;
+  ctx.textAlign = `center`;
+  ctx.fillText(`高中化學｜氧化還原反應探究完成證書`, 550, 134);
+  ctx.font = `26px "Noto Sans TC", sans-serif`;
+  ctx.fillText(`學生姓名：${name}　　座號：${seat}`, 550, 260);
+  ctx.fillStyle = `#4a5d46`;
+  ctx.font = `bold 30px "Noto Sans TC", sans-serif`;
+  ctx.fillText(`完成難度：${diffLabel}（完成 ${checkedCount}/${qs.length} 題，答對 ${correctCount} 題）`, 550, 350);
+  ctx.fillStyle = `#5e5a51`;
+  ctx.font = `22px "Noto Sans TC", sans-serif`;
+  ctx.fillText(`涵蓋電子記帳、反應式平衡、定量滴定、電化學電池與腐蝕探究`, 550, 440);
+  ctx.fillText(`核發日期：2026-12-06`, 550, 520);
+  // Hanko Seal
+  ctx.strokeStyle = `#9e3b2b`;
+  ctx.lineWidth = 3;
+  ctx.strokeRect(860, 520, 110, 130);
+  ctx.fillStyle = `#9e3b2b`;
+  ctx.font = `bold 24px "Noto Sans TC", sans-serif`;
+  ctx.fillText(`氧化還原`, 915, 575);
+  ctx.fillText(`認證印`, 915, 615);
+
+  const dataUrl = safeToDataUrl(c, `image/png`);
+  if (!dataUrl) {
+    showExportMsg(`已更新證書預覽（預覽沙盒無法輸出 PNG 位元組）`);
+    return;
+  }
+  const b64 = dataUrl.split(`,`)[1];
+  if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+    window.notebookAppApi.triggerFileDownload({ content: b64, contentType: `image/png`, encoding: `base64`, filename: `氧化還原證書_${name}.png` });
+  }
+  if (typeof c.toBlob === `function`) {
+    c.toBlob(blob => { if (blob) triggerDownloadFallback(blob, `氧化還原證書_${name}.png`); }, `image/png`);
+  }
+  showExportMsg(`已產生證書 PNG！`);
+}
+
+function renderWorksheetCanvasPages() {
+  const pages = [];
+  const W = 1240, H = 1754;
+  function newPage() {
+    const c = document.createElement(`canvas`);
+    c.width = W; c.height = H;
+    const ctx = typeof c.getContext === `function` ? c.getContext(`2d`) : null;
+    if (!ctx) return null;
+    ctx.fillStyle = `#faf8f3`;
+    ctx.fillRect(0, 0, W, H);
+    ctx.strokeStyle = `#1c1b18`;
+    ctx.lineWidth = 3;
+    ctx.strokeRect(40, 40, W - 80, H - 80);
+    return { c, ctx, y: 105 };
+  }
+  function wrapText(ctx, text, x, y, maxW, lineH) {
+    const chars = String(text || ``).split(``);
+    let line = ``;
+    let curY = y;
+    for (let i = 0; i < chars.length; i++) {
+      if (chars[i] === `\n`) {
+        ctx.fillText(line, x, curY);
+        line = ``;
+        curY += lineH;
+        continue;
+      }
+      const test = line + chars[i];
+      if (ctx.measureText(test).width > maxW && line.length > 0) {
+        ctx.fillText(line, x, curY);
+        line = chars[i];
+        curY += lineH;
+      } else {
+        line = test;
+      }
+    }
+    if (line) { ctx.fillText(line, x, curY); curY += lineH; }
+    return curY;
+  }
+
+  let pg = newPage();
+  if (!pg) return pages;
+  pg.ctx.fillStyle = `#1c1b18`;
+  pg.ctx.font = `bold 36px "Noto Sans TC", sans-serif`;
+  pg.ctx.fillText(`高中化學「氧化還原反應」學生探究學習單`, 80, pg.y);
+  pg.y += 48;
+  pg.ctx.font = `24px "Noto Sans TC", sans-serif`;
+  pg.ctx.fillStyle = `#4a5d46`;
+  pg.ctx.fillText(`姓名：${appState.studentName || `未填寫`}　｜　座號：${appState.studentSeat || `未填寫`}　｜　難度：${appState.difficulty}`, 80, pg.y);
+  pg.y += 50;
+
+  Object.keys(LESSONS).forEach((mod, idx) => {
+    if (pg.y > 1420) {
+      pages.push(pg.c);
+      pg = newPage();
+      if (!pg) return;
+    }
+    const ws = getWS(mod);
+    pg.ctx.fillStyle = `#ebe6db`;
+    pg.ctx.fillRect(75, pg.y - 28, W - 150, 40);
+    pg.ctx.fillStyle = `#1c1b18`;
+    pg.ctx.font = `bold 24px "Noto Sans TC", sans-serif`;
+    pg.ctx.fillText(`單元 ${idx}｜${LESSONS[mod].goal}`, 90, pg.y);
+    pg.y += 38;
+    pg.ctx.font = `20px "Noto Sans TC", sans-serif`;
+    pg.ctx.fillStyle = `#5e5a51`;
+    pg.y = wrapText(pg.ctx, `題目：${LESSONS[mod].prompt}`, 90, pg.y, W - 180, 30);
+    pg.ctx.fillStyle = `#1c1b18`;
+    const ansSummary = ws.text ? `文字作答：${ws.text}` : `文字作答：（尚未輸入）`;
+    pg.y = wrapText(pg.ctx, ansSummary, 90, pg.y, W - 180, 30);
+    if (ws.fileName) pg.y = wrapText(pg.ctx, `附件檔案：${ws.fileName}`, 90, pg.y, W - 180, 30);
+    if (ws.voiceNote) pg.y = wrapText(pg.ctx, `口頭／語音紀錄：${ws.voiceNote}`, 90, pg.y, W - 180, 30);
+    if (ws.strokes && ws.strokes.length > 0) {
+      pg.ctx.strokeStyle = `#1c1b18`;
+      pg.ctx.lineWidth = 2;
+      ws.strokes.forEach(path => {
+        if (path.length < 2) return;
+        pg.ctx.beginPath();
+        pg.ctx.moveTo(90 + path[0][0] * 0.7, pg.y + path[0][1] * 0.7);
+        for (let k = 1; k < path.length; k++) pg.ctx.lineTo(90 + path[k][0] * 0.7, pg.y + path[k][1] * 0.7);
+        pg.ctx.stroke();
+      });
+      pg.y += 130;
+    }
+    pg.y += 28;
+  });
+
+  if (pg && pg.y > 1300) { pages.push(pg.c); pg = newPage(); }
+  if (pg) {
+    pg.ctx.fillStyle = `#dce7da`;
+    pg.ctx.fillRect(75, pg.y - 28, W - 150, 42);
+    pg.ctx.fillStyle = `#1c1b18`;
+    pg.ctx.font = `bold 25px "Noto Sans TC", sans-serif`;
+    pg.ctx.fillText(`精熟評量作答結果`, 90, pg.y);
+    pg.y += 42;
+    getActiveQuestions().forEach(q => {
+      const sel = appState.quiz.selected[q.id];
+      const optStr = sel !== undefined ? q.options[sel] : `尚未作答`;
+      const statusStr = appState.quiz.checked[q.id] ? (sel === q.answer ? `[正確]` : `[待修正]`) : `[未檢核]`;
+      pg.ctx.font = `20px "Noto Sans TC", sans-serif`;
+      pg.y = wrapText(pg.ctx, `${q.stem}\n作答：${optStr} ${statusStr}`, 90, pg.y, W - 180, 30);
+      pg.y += 14;
+    });
+    pages.push(pg.c);
+  }
+  return pages;
+}
+
+function exportWorksheetPNG() {
+  const pages = renderWorksheetCanvasPages();
+  if (!pages.length) {
+    showExportMsg(`瀏覽器環境不支援 Canvas PNG 匯出`);
+    return;
+  }
+  const totalH = pages.reduce((s, p) => s + p.height, 0);
+  const out = document.createElement(`canvas`);
+  out.width = pages[0].width;
+  out.height = totalH;
+  const ctx = typeof out.getContext === `function` ? out.getContext(`2d`) : null;
+  if (!ctx) return;
+  let y = 0;
+  pages.forEach(p => { ctx.drawImage(p, 0, y); y += p.height; });
+  const dataUrl = safeToDataUrl(out, `image/png`);
+  if (!dataUrl) {
+    showExportMsg(`預覽沙盒未提供 Canvas 影像編碼`);
+    return;
+  }
+  const b64 = dataUrl.split(`,`)[1];
+  if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+    window.notebookAppApi.triggerFileDownload({ content: b64, contentType: `image/png`, encoding: `base64`, filename: `氧化還原學習單_${appState.studentName || `學生`}.png` });
+  }
+  if (typeof out.toBlob === `function`) {
+    out.toBlob(b => { if (b) triggerDownloadFallback(b, `氧化還原學習單_${appState.studentName || `學生`}.png`); }, `image/png`);
+  }
+  showExportMsg(`已匯出完整學習單 PNG！`);
+}
+
+function exportWorksheetPDF() {
+  const pages = renderWorksheetCanvasPages();
+  const encoder = new TextEncoder();
+  const chunks = [];
+  const offsets = [];
+  let cursor = 0;
+
+  function pushStr(str) {
+    const bytes = encoder.encode(str);
+    chunks.push(bytes);
+    cursor += bytes.length;
+  }
+  function pushBytes(u8) {
+    chunks.push(u8);
+    cursor += u8.length;
+  }
+
+  let objNum = 3;
+  const pageIds = [];
+  const pageEntries = [];
+  pages.forEach(canvas => {
+    const dataUrl = safeToDataUrl(canvas, `image/jpeg`, 0.9);
+    if (!dataUrl) return;
+    const binStr = atob(dataUrl.split(`,`)[1]);
+    const jpgBytes = new Uint8Array(binStr.length);
+    for (let i = 0; i < binStr.length; i++) jpgBytes[i] = binStr.charCodeAt(i);
+    const imgId = objNum++;
+    const contentId = objNum++;
+    const pageId = objNum++;
+    pageIds.push(pageId);
+    pageEntries.push({ imgId, contentId, pageId, jpgBytes, w: canvas.width, h: canvas.height });
+  });
+
+  if (!pageEntries.length) {
+    showExportMsg(`正在準備列印／PDF 匯出（若預覽無 Canvas 編碼，可使用瀏覽器列印存成 PDF）`);
+    return;
+  }
+
+  pushStr(`%PDF-1.4\n`);
+  offsets[1] = cursor;
+  pushStr(`1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n`);
+  offsets[2] = cursor;
+  pushStr(`2 0 obj\n<< /Type /Pages /Kids [${pageIds.map(id => `${id} 0 R`).join(` `)}] /Count ${pageIds.length} >>\nendobj\n`);
+
+  pageEntries.forEach(pe => {
+    offsets[pe.imgId] = cursor;
+    pushStr(`${pe.imgId} 0 obj\n<< /Type /XObject /Subtype /Image /Width ${pe.w} /Height ${pe.h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${pe.jpgBytes.length} >>\nstream\n`);
+    pushBytes(pe.jpgBytes);
+    pushStr(`\nendstream\nendobj\n`);
+
+    const streamCmd = `q 595 0 0 842 0 0 cm /Im0 Do Q\n`;
+    offsets[pe.contentId] = cursor;
+    pushStr(`${pe.contentId} 0 obj\n<< /Length ${streamCmd.length} >>\nstream\n${streamCmd}endstream\nendobj\n`);
+
+    offsets[pe.pageId] = cursor;
+    pushStr(`${pe.pageId} 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /XObject << /Im0 ${pe.imgId} 0 R >> >> /Contents ${pe.contentId} 0 R >>\nendobj\n`);
+  });
+
+  const xrefPos = cursor;
+  const totalObjs = objNum;
+  pushStr(`xref\n0 ${totalObjs}\n0000000000 65535 f \n`);
+  for (let i = 1; i < totalObjs; i++) {
+    pushStr(`${String(offsets[i]).padStart(10, `0`)} 00000 n \n`);
+  }
+  pushStr(`trailer\n<< /Size ${totalObjs} /Root 1 0 R >>\nstartxref\n${xrefPos}\n%%EOF`);
+
+  const pdfBlob = new Blob(chunks, { type: `application/pdf` });
+  triggerDownloadFallback(pdfBlob, `氧化還原學習單_${appState.studentName || `學生`}.pdf`);
+  showExportMsg(`已下載多頁學習單 PDF！`);
+}
+
+function exportWorksheetHTML() {
+  const rows = Object.keys(LESSONS).map((mod, idx) => {
+    const ws = getWS(mod);
+    const svgStrokes = (ws.strokes || []).map(p => `<polyline fill="none" stroke="#1c1b18" stroke-width="2" points="${p.map(pt => pt.join(`,`)).join(` `)}"/>`).join(``);
+    return `
+      <section style="border:1.5px solid #1c1b18;border-radius:10px;padding:16px;margin-bottom:16px;background:#faf8f3;">
+        <h2>單元 ${idx}｜${escapeHTML(LESSONS[mod].goal)}</h2>
+        <p><strong>引導提問：</strong>${escapeHTML(LESSONS[mod].prompt)}</p>
+        <p><strong>文字作答：</strong><br>${escapeHTML(ws.text || `（未填寫）`).replace(/\n/g, `<br>`)}</p>
+        ${ws.fileName ? `<p><strong>附件檔案：</strong>${escapeHTML(ws.fileName)}</p>` : ``}
+        ${ws.voiceNote ? `<p><strong>語音／口頭紀錄：</strong>${escapeHTML(ws.voiceNote)}</p>` : ``}
+        ${svgStrokes ? `<svg width="680" height="170" style="border:1px solid #d2cbbd;background:#fff;">${svgStrokes}</svg>` : ``}
+      </section>
+    `;
+  }).join(``);
+  const quizRows = getActiveQuestions().map(q => {
+    const sel = appState.quiz.selected[q.id];
+    return `<li><strong>${escapeHTML(q.stem)}</strong><br>選擇：${sel !== undefined ? escapeHTML(q.options[sel]) : `未作答`}</li>`;
+  }).join(``);
+  const htmlDoc = `<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="UTF-8"><title>氧化還原學習紀錄</title></head><body style="font-family:sans-serif;background:#f4f1ea;color:#1c1b18;max-width:860px;margin:24px auto;padding:16px;"><h1>高中化學「氧化還原反應」個人學習單</h1><p>姓名：${escapeHTML(appState.studentName || `未填寫`)}　｜　座號：${escapeHTML(appState.studentSeat || `未填寫`)}　｜　難度：${appState.difficulty}</p>${rows}<h2>精熟測驗紀錄</h2><ol>${quizRows}</ol></body></html>`;
+  if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+    window.notebookAppApi.triggerFileDownload({ content: htmlDoc, contentType: `text/plain`, encoding: `UTF-8`, filename: `氧化還原學習單_${appState.studentName || `學生`}.html` });
+  }
+  triggerDownloadFallback(new Blob([htmlDoc], { type: `text/html;charset=utf-8` }), `氧化還原學習單_${appState.studentName || `學生`}.html`);
+  showExportMsg(`已匯出完整輸入 HTML！`);
+}
+
+/* Persistence via Gemini Notebook Shim API */
+async function persistState() {
+  if (!window.notebookAppApi || typeof window.notebookAppApi.setAppState !== `function`) return;
+  try {
+    await window.notebookAppApi.setAppState(appState);
+  } catch (e) {}
+}
+
+async function initApp() {
+  if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+    try {
+      const saved = await window.notebookAppApi.getAppState();
+      if (saved && typeof saved === `object`) {
+        appState = Object.assign(appState, saved);
+      }
+    } catch (e) {}
+  }
+  const nEl = document.getElementById(`stu-name`);
+  const sEl = document.getElementById(`stu-seat`);
+  if (nEl) nEl.value = appState.studentName || ``;
+  if (sEl) sEl.value = appState.studentSeat || ``;
+
+  buildWorkSheetsUI();
+  setDifficulty(appState.difficulty || `basic`);
+  renderSimM1(appState.sims.m1.progress || 0);
+  renderSimM2();
+  onSliderM2(appState.sims.m2.metalIdx || 4);
+  renderSimM3(appState.sims.m3.step || 1);
+  renderSimM4(appState.sims.m4.vol || 25);
+  renderSimM5(appState.sims.m5.progress || 0);
+  onSliderM5(appState.sims.m5.conc || 10);
+  switchModule(appState.activeMod || `m0`);
+  updateCertificate();
+  updateProgressUI();
+
+  if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+    window.notebookAppApi.notifyAppReady();
+  }
+}
+
+document.addEventListener(`DOMContentLoaded`, initApp);
+</script>
+</body>
+</html>
