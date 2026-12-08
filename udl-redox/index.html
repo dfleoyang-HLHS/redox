@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>氧化還原反應互動學習</title>
+<meta name="claude:search" content="高中二年級自然科「氧化還原反應」互動教學網頁，深色科技風搭配森林綠。學生閱讀概念卡、點選概念關係圖、用滑桿操作金屬置換銅的模擬實驗，並依基礎、進階、挑戰三種難度練習選擇題與係數平衡，獲得星星與徽章，最後可錄音、寫下想法並下載作答紀錄。">
+<style>
+/* VOICE：清楚、鼓勵，像實驗室的電子儀表板
+   IDEA：化學實驗室的監控面板，電子在粒子之間流動
+   PICTURE：標題區的 Zn → Cu²⁺ 電子轉移動畫；模擬實驗的燒杯
+   COLOUR/TYPE：深綠黑底、森林綠 #16a34a、電子青 #22d3ee、星星琥珀；系統字體（不載入外部字型）
+   LAYOUT：固定導覽列 → 標題橫幅 → 學習目標與進度 → 分頁籤（學習／練習／挑戰／紀錄） */
+:root{color-scheme:dark;--fs:1;--bg:#050f0a;--bg2:#0a1a12;--card:#0f2219;--card2:#163423;--line:#2a5a40;--ink:#ecf8f1;--mut:#a9c9b6;--g:#16a34a;--gh:#4ade80;--cy:#22d3ee;--am:#fbbf24;--rd:#fb7185;--bl:#60a5fa;--r:18px;--sh:0 12px 30px rgba(0,0,0,.4)}
+*{box-sizing:border-box;min-width:0}
+html{font-size:calc(100% * var(--fs));scroll-padding-top:130px;scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font:1rem/1.75 system-ui,-apple-system,"Segoe UI","PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif;overflow-x:clip;
+  background:radial-gradient(1100px 600px at 85% -10%,rgba(22,163,74,.22),transparent 60%),radial-gradient(800px 500px at -10% 30%,rgba(34,211,238,.08),transparent 60%),var(--bg);background-attachment:fixed}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background-image:linear-gradient(rgba(74,222,128,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(74,222,128,.05) 1px,transparent 1px);background-size:40px 40px}
+h1,h2,h3,h4{line-height:1.25;margin:0 0 .6em;text-wrap:balance}
+h2{font-size:clamp(1.4rem,2.6vw,1.8rem)}h3{font-size:1.2rem}h4{font-size:1.05rem}
+p{margin:.3em 0 .8em}
+sub,sup{font-size:.7em;line-height:0}
+a{color:var(--cy)}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card2);padding:8px 14px;transition:border-color .2s,background .2s,transform .1s}
+button:hover:not(:disabled){border-color:var(--gh)}
+button:active:not(:disabled){transform:translateY(1px)}
+button:disabled{cursor:default;opacity:.85}
+:focus-visible{outline:3px solid var(--am);outline-offset:2px}
+.pri{background:var(--g);color:#03140a;border-color:var(--g);font-weight:700}
+.pri:hover:not(:disabled){background:var(--gh)}
+.ghost{background:transparent}
+input[type=text],textarea{width:100%;font-size:max(16px,1rem);background:#07170f;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+textarea{min-height:110px;resize:vertical}
+input[type=text]:focus,textarea:focus{border-color:var(--gh)}
+label{font-weight:600}
+.mut{color:var(--mut)}
+.small{font-size:.9rem}
+
+/* 頂部固定導覽列 */
+.top{position:sticky;top:0;z-index:50;background:rgba(5,15,10,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .in{max-width:1240px;margin:auto;display:flex;align-items:center;gap:10px;padding:6px max(3vw,12px);flex-wrap:wrap}
+.brand{font-weight:800;color:var(--gh);white-space:nowrap;font-size:1.05rem}
+.nav{display:flex;gap:4px;overflow-x:auto;flex:1 1 320px;scrollbar-width:thin;padding:2px}
+.nav button{flex:none;background:transparent;border-color:transparent;padding:6px 12px;color:var(--mut)}
+.nav button:hover{color:var(--ink)}
+.tools{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.tools button{padding:6px 12px;font-weight:700}
+.stars{color:var(--am);font-weight:800;white-space:nowrap;padding:0 6px}
+.pbar{height:8px;background:#0c2618;position:relative}
+.pbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--g),var(--cy));transition:width .7s ease}
+.ptxt{font-size:.85rem;color:var(--mut);white-space:nowrap}
+
+main{max-width:1240px;margin:auto;padding:0 max(3vw,12px) 80px}
+section{margin-top:clamp(24px,4vw,40px)}
+.card{background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:clamp(16px,2.5vw,26px)}
+.fade{animation:fade .55s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}}
+
+/* 標題橫幅 */
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:24px;align-items:center;margin-top:24px;padding:clamp(20px,4vw,44px);border-radius:24px;background:linear-gradient(135deg,#0d3320 0%,#071a10 60%,#05140d 100%);border:1px solid var(--line);box-shadow:var(--sh);overflow:hidden;position:relative}
+.hero h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.08;margin:.2em 0 .3em}
+.hero .tag{display:inline-block;padding:4px 12px;border-radius:999px;background:rgba(22,163,74,.2);color:var(--gh);font-weight:700;font-size:.9rem}
+.hero p{font-size:1.08rem;color:#cfe7d9;max-width:36em}
+.hero svg{width:100%;height:auto;max-height:300px}
+.eline{animation:flow 2.6s ease-in-out infinite}
+.eline.d2{animation-delay:1.3s}
+@keyframes flow{0%{transform:translate(0,0);opacity:0}12%{opacity:1}50%{transform:translate(105px,-38px)}88%{opacity:1}100%{transform:translate(210px,0);opacity:0}}
+
+/* 學習目標 */
+.goals{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:18px}
+.goals ol{margin:0;padding-left:1.4em}
+.goals li{margin:.35em 0}
+.gp{display:grid;gap:12px}
+.gp .row{display:grid;grid-template-columns:4.5em minmax(0,1fr) 3.2em;gap:10px;align-items:center;font-size:.95rem}
+.meter{height:12px;border-radius:99px;background:#0c2618;overflow:hidden;border:1px solid var(--line)}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--g),var(--gh));transition:width .7s}
+
+/* 分頁籤 */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:28px;padding:6px;border-radius:16px;background:#081a11;border:1px solid var(--line)}
+.tab{flex:1 1 120px;font-weight:700;font-size:1.05rem;background:transparent;border-color:transparent}
+.tab[aria-selected=true]{background:var(--g);color:#03140a}
+.panel[hidden]{display:none}
+.sub{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 0}
+.sub button{font-size:.95rem;padding:6px 14px;border-radius:99px}
+
+/* 概念卡 */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:16px}
+.concept h3{display:flex;gap:10px;align-items:center}
+.concept .ic{font-size:1.5rem}
+.ex{margin:12px 0;padding:12px 14px;border-radius:12px;background:rgba(34,211,238,.08);border:1px dashed rgba(34,211,238,.45)}
+.ex b{color:var(--cy)}
+.concept ol,.concept ul{padding-left:1.3em;margin:.3em 0}
+.done-btn[aria-pressed=true]{background:rgba(22,163,74,.25);border-color:var(--gh);color:var(--gh)}
+
+/* 關係圖 */
+.mapwrap{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;align-items:start}
+.scroll{overflow-x:auto}
+.map{min-width:620px}
+.map svg{width:100%;height:auto;display:block}
+.node{cursor:pointer}
+.node rect{fill:#0f2a1c;stroke:var(--line);stroke-width:2;transition:fill .2s,stroke .2s}
+.node:hover rect,.node:focus rect{stroke:var(--gh)}
+.node.on rect{fill:#145a32;stroke:var(--gh)}
+.node.seen rect{stroke:var(--g)}
+.node:focus{outline:none}
+.node:focus-visible rect{stroke:var(--am);stroke-width:4}
+.map text{fill:var(--ink);font-family:inherit}
+.map .lk{stroke:#3d7a59;stroke-width:2.5;fill:none}
+.map .lt{fill:var(--mut);font-size:15px}
+.detail{min-height:200px}
+
+/* 模擬實驗 */
+.sim{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:18px}
+.ctrl{display:grid;gap:16px;align-content:start}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{flex:1 1 80px}
+.seg button[aria-pressed=true]{background:var(--g);color:#03140a;border-color:var(--g);font-weight:700}
+.sl label{display:flex;justify-content:space-between;gap:8px}
+.sl output{color:var(--cy);font-weight:700;white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--g);height:32px}
+.stage{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:14px}
+.beaker svg{width:100%;height:auto;max-height:340px;display:block}
+.fig{position:relative;min-height:260px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.read{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:12px}
+.read div{background:#081a11;border:1px solid var(--line);border-radius:12px;padding:8px 12px}
+.read b{display:block;font-size:1.25rem;color:var(--gh);white-space:nowrap}
+.read span{font-size:.85rem;color:var(--mut)}
+.eqbox{font-size:1.1rem;padding:10px 14px;border-radius:12px;background:#081a11;border:1px solid var(--line);margin-top:10px}
+
+/* 練習 */
+.levels{display:flex;gap:10px;flex-wrap:wrap}
+.levels button{flex:1 1 160px;text-align:left;padding:12px 16px}
+.levels button[aria-pressed=true]{background:var(--g);color:#03140a;border-color:var(--g)}
+.levels small{display:block;font-weight:400;opacity:.9}
+.qlist{display:grid;gap:14px;margin-top:14px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:8px}
+.opt{text-align:left}
+.opt.right{background:rgba(22,163,74,.3);border-color:var(--gh)}
+.opt.wrong{background:rgba(251,113,133,.15);border-color:var(--rd);text-decoration:line-through}
+.fb{min-height:1.4em;margin-top:10px}
+.fb.ok{color:var(--gh)}.fb.no{color:var(--rd)}
+.eq{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;font-size:1.25rem;margin:10px 0}
+.term{display:flex;flex-direction:column;align-items:center;gap:4px}
+.step{display:flex;align-items:center;gap:4px}
+.step button{min-width:40px;min-height:40px;padding:0;font-weight:800;font-size:1.1rem}
+.step output{min-width:2ch;text-align:center;font-weight:800;color:var(--am);font-size:1.3rem}
+.sp{font-weight:600}
+.arrow{color:var(--gh);font-weight:800}
+table{border-collapse:collapse;font-size:.95rem}
+.cnt td,.cnt th{border:1px solid var(--line);padding:4px 12px;text-align:center}
+.cnt th{background:#0c2618}
+.okc{color:var(--gh)}.noc{color:var(--rd)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.hint{margin-top:8px;padding:10px 12px;border-radius:12px;background:rgba(251,191,36,.08);border:1px dashed rgba(251,191,36,.5)}
+
+/* 挑戰 */
+.chal{display:grid;gap:12px}
+.scene{padding:12px 14px;border-radius:12px;background:#081a11;border-left:4px solid var(--cy)}
+.rec{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.rec .dot{width:12px;height:12px;border-radius:50%;background:var(--rd);display:inline-block;animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.2}}
+audio{max-width:100%;height:44px}
+.ref{padding:12px 14px;border-radius:12px;background:rgba(22,163,74,.12);border:1px solid var(--g)}
+
+/* 紀錄、徽章 */
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.badge{text-align:center;padding:12px 8px;border-radius:14px;border:1px solid var(--line);background:#081a11;opacity:.55;filter:grayscale(1)}
+.badge.got{opacity:1;filter:none;border-color:var(--am);background:rgba(251,191,36,.08)}
+.badge .bi{font-size:2rem;display:block}
+.badge b{display:block}
+.badge span{font-size:.8rem;color:var(--mut)}
+.form2{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:12px}
+#preview{font-family:ui-monospace,Consolas,monospace;font-size:.85rem;min-height:220px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(120px);background:#0f2a1c;border:1px solid var(--gh);color:var(--ink);padding:12px 18px;border-radius:14px;box-shadow:var(--sh);z-index:99;transition:transform .35s;max-width:min(92vw,520px)}
+.toast.show{transform:translateX(-50%) translateY(0)}
+footer{text-align:center;color:var(--mut);font-size:.85rem;padding:30px 12px}
+
+@media (max-width:900px){
+  .hero,.goals,.mapwrap,.sim,.stage,.form2{grid-template-columns:minmax(0,1fr)}
+  .beaker svg{max-height:280px}
+}
+@media (max-width:700px){
+  .nav{order:3;flex-basis:100%}
+  .tools{margin-left:auto}
+  .ptxt{display:none}
+}
+@media (max-width:600px){
+  .eq{font-size:1.1rem}
+  .brand{font-size:.95rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== 固定導覽列 ===== -->
+<header class="top">
+  <div class="in">
+    <span class="brand">⚗️ 氧化還原</span>
+    <nav class="nav" aria-label="快速導覽">
+      <button data-go="learn:sec-goals">🎯 目標</button>
+      <button data-go="learn:sec-concepts">📖 概念</button>
+      <button data-go="learn:sec-map">🕸️ 關係圖</button>
+      <button data-go="learn:sec-sim">🧪 模擬實驗</button>
+      <button data-go="practice:tabs">✏️ 練習</button>
+      <button data-go="challenge:tabs">🚀 挑戰</button>
+      <button data-go="record:tabs">📝 紀錄</button>
+    </nav>
+    <div class="tools">
+      <span class="stars" title="獲得的星星">⭐ <span id="starN">0</span></span>
+      <span class="ptxt">進度 <b id="pPct">0%</b></span>
+      <button id="fsDn" aria-label="縮小字體">A－</button>
+      <button id="fsUp" aria-label="放大字體">A＋</button>
+    </div>
+  </div>
+  <div class="pbar" role="progressbar" aria-label="整體學習進度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="pbar"><i id="pfill"></i></div>
+</header>
+
+<main>
+  <!-- ===== 標題橫幅 ===== -->
+  <div class="hero fade">
+    <div>
+      <span class="tag">高中二年級・自然科（化學）</span>
+      <h1>氧化還原反應</h1>
+      <p>電子從哪裡來、到哪裡去？跟著電子的腳步，學會判斷氧化與還原、算出氧化數，並把反應方程式平衡好。</p>
+      <div class="row">
+        <button class="pri" data-go="learn:sec-concepts">開始學習 →</button>
+        <button data-go="practice:tabs">直接練習</button>
+      </div>
+    </div>
+    <svg viewBox="0 0 520 280" role="img" aria-label="示意圖：鋅原子失去兩個電子成為鋅離子，被氧化；銅離子得到兩個電子成為銅原子，被還原">
+      <defs>
+        <radialGradient id="gZn" cx=".35" cy=".35"><stop offset="0" stop-color="#e5e7eb"/><stop offset="1" stop-color="#6b7280"/></radialGradient>
+        <radialGradient id="gCu" cx=".35" cy=".35"><stop offset="0" stop-color="#93c5fd"/><stop offset="1" stop-color="#1d4ed8"/></radialGradient>
+        <filter id="glow"><feGaussianBlur stdDeviation="3"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      </defs>
+      <path d="M170 118 Q 260 50 350 118" stroke="#22d3ee" stroke-width="2" stroke-dasharray="6 6" fill="none" opacity=".6"/>
+      <polygon points="350,118 336,112 340,126" fill="#22d3ee" opacity=".8"/>
+      <circle cx="110" cy="130" r="62" fill="url(#gZn)"/>
+      <text x="110" y="142" text-anchor="middle" font-size="36" font-weight="800" fill="#0b1510">Zn</text>
+      <circle cx="410" cy="130" r="56" fill="url(#gCu)"/>
+      <text x="410" y="142" text-anchor="middle" font-size="32" font-weight="800" fill="#fff">Cu²⁺</text>
+      <g filter="url(#glow)">
+        <g class="eline"><circle cx="150" cy="110" r="11" fill="#22d3ee"/><text x="150" y="115" text-anchor="middle" font-size="13" font-weight="800" fill="#03140a">e⁻</text></g>
+        <g class="eline d2"><circle cx="150" cy="110" r="11" fill="#22d3ee"/><text x="150" y="115" text-anchor="middle" font-size="13" font-weight="800" fill="#03140a">e⁻</text></g>
+      </g>
+      <text x="260" y="52" text-anchor="middle" font-size="18" fill="#22d3ee" font-weight="700">2e⁻ 轉移</text>
+      <text x="110" y="228" text-anchor="middle" font-size="17" fill="#ecf8f1" font-weight="700">失去電子 → Zn²⁺</text>
+      <text x="110" y="252" text-anchor="middle" font-size="15" fill="#4ade80">被氧化（還原劑）</text>
+      <text x="410" y="228" text-anchor="middle" font-size="17" fill="#ecf8f1" font-weight="700">得到電子 → Cu</text>
+      <text x="410" y="252" text-anchor="middle" font-size="15" fill="#4ade80">被還原（氧化劑）</text>
+    </svg>
+  </div>
+
+  <!-- ===== 學習目標與進度 ===== -->
+  <section id="sec-goals" class="goals fade">
+    <div class="card">
+      <h2>🎯 本單元學習目標</h2>
+      <ol id="goalList"></ol>
+    </div>
+    <div class="card">
+      <h2>📊 我的學習進度</h2>
+      <div class="gp" id="goalProg"></div>
+      <p class="mut small" style="margin-top:12px">進度只存在你自己的瀏覽器中（localStorage），不會上傳到任何地方。</p>
+    </div>
+  </section>
+
+  <!-- ===== 分頁籤 ===== -->
+  <div class="tabs" role="tablist" aria-label="學習分頁" id="tabs">
+    <button class="tab" role="tab" id="t-learn" aria-controls="p-learn" data-tab="learn">📖 學習</button>
+    <button class="tab" role="tab" id="t-practice" aria-controls="p-practice" data-tab="practice">✏️ 練習</button>
+    <button class="tab" role="tab" id="t-challenge" aria-controls="p-challenge" data-tab="challenge">🚀 挑戰</button>
+    <button class="tab" role="tab" id="t-record" aria-controls="p-record" data-tab="record">📝 紀錄與繳交</button>
+  </div>
+
+  <!-- 學習分頁 -->
+  <div class="panel" role="tabpanel" id="p-learn" aria-labelledby="t-learn">
+    <section id="sec-concepts">
+      <h2>📖 核心概念</h2>
+      <p class="mut">每張卡片讀完後按「我讀懂了」，就會增加學習進度。</p>
+      <div class="grid" id="conceptGrid"></div>
+    </section>
+
+    <section id="sec-map">
+      <h2>🕸️ 科學概念關係圖</h2>
+      <p class="mut">點選（或用 Tab 鍵選到後按 Enter）任一個概念方塊，右側會出現說明與例子。</p>
+      <div class="mapwrap">
+        <div class="card scroll"><div class="map" id="map"></div></div>
+        <div class="card detail fade" id="mapDetail" aria-live="polite">
+          <h3>👈 請點選一個概念</h3>
+          <p class="mut">箭頭上的文字說明兩個概念之間的關係。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="sec-sim">
+      <h2>🧪 模擬實驗：金屬放入硫酸銅溶液</h2>
+      <p class="mut">選擇金屬並用滑桿調整變因，按「開始反應」觀察燒杯與曲線的變化。溶液體積固定為 100 mL。</p>
+      <div class="card">
+        <div class="sim">
+          <div class="ctrl">
+            <div>
+              <label id="lblMetal">放入的金屬</label>
+              <div class="seg" role="group" aria-labelledby="lblMetal" id="metalSeg"></div>
+            </div>
+            <div class="sl"><label for="sTemp">溫度 <output id="oTemp"></output></label><input type="range" id="sTemp" min="10" max="60" step="5" value="25"></div>
+            <div class="sl"><label for="sMass">金屬質量 <output id="oMass"></output></label><input type="range" id="sMass" min="0.5" max="5" step="0.5" value="2"></div>
+            <div class="sl"><label for="sConc">CuSO₄ 濃度 <output id="oConc"></output></label><input type="range" id="sConc" min="0.1" max="1" step="0.1" value="0.5"></div>
+            <div class="sl"><label for="sTime">反應時間 <output id="oTime"></output></label><input type="range" id="sTime" min="0" max="10" step="0.1" value="0"></div>
+            <div class="row">
+              <button class="pri" id="simPlay">▶ 開始反應</button>
+              <button id="simReset">↺ 重設時間</button>
+            </div>
+          </div>
+          <div>
+            <div class="stage">
+              <div class="beaker" id="beaker"></div>
+              <div>
+                <div class="fig" id="chartFig"><svg id="chart" role="img" aria-label="析出銅的質量隨時間變化的曲線"></svg></div>
+                <p class="small mut" style="margin:4px 0 0">實線：這次的條件；虛線：上一次的條件（方便比較）。</p>
+              </div>
+            </div>
+            <div class="eqbox" id="simEq" aria-live="polite"></div>
+            <div class="read" id="simRead"></div>
+          </div>
+        </div>
+        <div style="margin-top:18px">
+          <h3>🔎 觀察任務</h3>
+          <ol id="simTasks"></ol>
+          <label for="simNote">我的觀察與推論</label>
+          <textarea id="simNote" placeholder="例如：溫度提高後，曲線變得比較陡，表示……"></textarea>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 練習分頁 -->
+  <div class="panel" role="tabpanel" id="p-practice" aria-labelledby="t-practice" hidden>
+    <section>
+      <h2>✏️ 選擇你的難度</h2>
+      <div class="levels" role="group" aria-label="難度" id="levelSeg"></div>
+      <p class="mut small" style="margin-top:10px">第一次就答對得 1 顆 ⭐；答錯可以再試，也可以隨時換難度。</p>
+    </section>
+    <section>
+      <h2>🔘 點選題</h2>
+      <div class="qlist" id="mcList"></div>
+    </section>
+    <section>
+      <h2>⚖️ 係數平衡</h2>
+      <p class="mut">按「＋／－」調整係數，下方表格會即時檢查原子數與電荷是否守恆。請化為最簡整數比。</p>
+      <div class="qlist" id="balList"></div>
+    </section>
+  </div>
+
+  <!-- 挑戰分頁 -->
+  <div class="panel" role="tabpanel" id="p-challenge" aria-labelledby="t-challenge" hidden>
+    <section>
+      <h2>🚀 問題解決挑戰</h2>
+      <p class="mut">讀完情境後，用文字寫下你的想法，也可以錄音說明。需要時再打開提示。按「儲存回答」後會出現參考要點，讓你自我檢核。</p>
+      <div class="qlist" id="chalList"></div>
+    </section>
+  </div>
+
+  <!-- 紀錄分頁 -->
+  <div class="panel" role="tabpanel" id="p-record" aria-labelledby="t-record" hidden>
+    <section>
+      <h2>🏅 我的徽章</h2>
+      <div class="badges" id="badgeGrid"></div>
+    </section>
+    <section class="card">
+      <h2>📝 學習反思與繳交</h2>
+      <div class="form2">
+        <div><label for="stuName">姓名</label><input type="text" id="stuName" autocomplete="off"></div>
+        <div><label for="stuSeat">座號</label><input type="text" id="stuSeat" autocomplete="off" inputmode="numeric"></div>
+      </div>
+      <p class="mut small">姓名與座號只用來產生下載檔，不會儲存在瀏覽器或上傳。</p>
+      <label for="refl">今天我學到了什麼？還有什麼疑問？</label>
+      <textarea id="refl" placeholder="我學到了……／我還不太懂……"></textarea>
+      <div class="row" style="margin-top:12px">
+        <button class="pri" id="btnDl">⬇️ 下載作答紀錄（.txt）</button>
+        <button id="btnCopy">📋 複製文字</button>
+        <button id="btnPrev">👀 預覽</button>
+        <button class="ghost" id="btnReset">🗑️ 清除我的進度</button>
+      </div>
+      <p class="small mut" id="dlMsg" aria-live="polite"></p>
+      <label for="preview" class="small">紀錄預覽（若無法下載，可複製這段文字貼到 Google 文件或 Classroom 繳交）</label>
+      <textarea id="preview" readonly></textarea>
+      <p class="mut small">錄音檔無法放進文字檔，請在「挑戰」分頁按「下載錄音」另存後一併繳交。</p>
+    </section>
+  </div>
+</main>
+<footer>氧化還原反應互動學習網頁・資料只存在你的瀏覽器</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+'use strict';
+/* ==================================================================
+   📚 教師可修改的資料區：題目與教學內容都集中在這裡
+   （修改文字時請保留引號、逗號與括號；文字中可使用 <b>粗體</b>、<br> 換行）
+   ================================================================== */
+
+// 1) 學習目標（id 不要改，用來計算各目標的進度）
+const GOALS = [
+  {id:'g1', short:'定義判斷', text:'能說明氧化與還原的定義（得失氧、得失電子、氧化數升降），並判斷反應是否為氧化還原反應。'},
+  {id:'g2', short:'氧化數', text:'能計算元素的氧化數，並指出反應中的氧化劑與還原劑。'},
+  {id:'g3', short:'係數平衡', text:'能以觀察法與氧化數法完成化學反應方程式的係數平衡（含原子與電荷守恆）。'},
+  {id:'g4', short:'問題解決', text:'能應用氧化還原概念解釋實驗與生活現象，並解決問題。'}
+];
+
+// 2) 概念卡：每個概念至少一個具體例子（g = 對應的學習目標）
+const CONCEPTS = [
+  {id:'c1', g:'g1', icon:'🔥', title:'氧化與還原：從「得失氧」說起',
+   body:'早期化學家把物質<b>與氧結合</b>稱為氧化，<b>失去氧</b>稱為還原。這是最直觀的定義，但無法說明沒有氧參與的反應。',
+   ex:'2Mg + O₂ → 2MgO：鎂得到氧，<b>被氧化</b>。<br>CuO + H₂ → Cu + H₂O：氧化銅失去氧，<b>被還原</b>。'},
+  {id:'c2', g:'g1', icon:'⚡', title:'電子觀點：失去電子就是氧化',
+   body:'<b>氧化</b>：物質失去電子；<b>還原</b>：物質得到電子。兩者一定同時發生，而且失去的電子總數＝得到的電子總數。',
+   ex:'Zn + Cu²⁺ → Zn²⁺ + Cu<br>Zn 失去 2e⁻（被氧化）；Cu²⁺ 得到 2e⁻（被還原）。'},
+  {id:'c3', g:'g2', icon:'🔢', title:'氧化數的判定規則',
+   body:'<ol><li>元素態（單質）的原子氧化數為 0，如 O₂、Fe、Cl₂。</li><li>單原子離子的氧化數＝離子電荷，如 Na⁺ 為 +1、Cl⁻ 為 −1。</li><li>化合物中 F 恆為 −1；O 通常為 −2（過氧化物如 H₂O₂ 中為 −1）。</li><li>H 通常為 +1（金屬氫化物如 NaH 中為 −1）。</li><li>1 族金屬為 +1，2 族金屬為 +2。</li><li>中性化合物氧化數總和為 0；多原子離子總和＝離子電荷。</li></ol>',
+   ex:'KMnO₄：(+1) + x + 4(−2) = 0 → Mn 為 <b>+7</b><br>Cr₂O₇²⁻：2x + 7(−2) = −2 → Cr 為 <b>+6</b>'},
+  {id:'c4', g:'g2', icon:'🎭', title:'氧化劑與還原劑',
+   body:'<b>氧化劑</b>使別的物質氧化，本身<b>被還原</b>（氧化數下降）。<b>還原劑</b>使別的物質還原，本身<b>被氧化</b>（氧化數上升）。',
+   ex:'CuO + H₂ → Cu + H₂O<br>H₂：0 → +1，是<b>還原劑</b>；CuO 中 Cu：+2 → 0，CuO 是<b>氧化劑</b>。'},
+  {id:'c5', g:'g1', icon:'🔍', title:'如何判斷是不是氧化還原反應',
+   body:'檢查反應前後<b>有沒有元素的氧化數改變</b>。有單質參與或生成的反應常是氧化還原（但 3O₂ → 2O₃ 這類同素異形體轉換不是）；酸鹼中和、沉澱反應通常不是。',
+   ex:'Zn + 2HCl → ZnCl₂ + H₂：Zn 0→+2、H +1→0，<b>是</b>。<br>HCl + NaOH → NaCl + H₂O：氧化數都沒變，<b>不是</b>。'},
+  {id:'c6', g:'g3', icon:'⚖️', title:'係數平衡：氧化數法',
+   body:'<ol><li>標出氧化數改變的元素：Mn +7→+2（降 5）；Fe +2→+3（升 1）。</li><li>讓升降總數相等：MnO₄⁻ ×1、Fe²⁺ ×5。</li><li>用<b>電荷守恆</b>配 H⁺：左 (−1)+5(+2)+x ＝ 右 (+2)+5(+3)，x＝8。</li><li>用<b>原子守恆</b>配 H₂O：8 個 H → 4H₂O，再檢查 O：4＝4 ✓</li></ol>',
+   ex:'MnO₄⁻ + 5Fe²⁺ + 8H⁺ → Mn²⁺ + 5Fe³⁺ + 4H₂O<br>半反應：MnO₄⁻ + 8H⁺ + 5e⁻ → Mn²⁺ + 4H₂O'}
+];
+
+// 3) 概念關係圖：節點（x, y 為在圖中的位置）與連線（t = 連線文字的位置，0~1）
+const MAP_NODES = [
+  {id:'on',  x:450, y:60,  label:'氧化數', sub:'判斷的工具', desc:'用氧化數的升降判斷誰被氧化、誰被還原。氧化數上升＝氧化；下降＝還原。', ex:'Fe²⁺ → Fe³⁺：+2 → +3，上升，被氧化。'},
+  {id:'ox',  x:180, y:150, label:'氧化', sub:'失電子・氧化數↑', desc:'物質失去電子，氧化數上升。', ex:'Zn → Zn²⁺ + 2e⁻'},
+  {id:'red', x:720, y:150, label:'還原', sub:'得電子・氧化數↓', desc:'物質得到電子，氧化數下降。', ex:'Cu²⁺ + 2e⁻ → Cu'},
+  {id:'rx',  x:450, y:260, label:'氧化還原反應', sub:'電子轉移的反應', desc:'氧化與還原一定同時發生，電子從還原劑轉移到氧化劑。', ex:'Zn + Cu²⁺ → Zn²⁺ + Cu'},
+  {id:'ra',  x:180, y:390, label:'還原劑', sub:'本身被氧化', desc:'提供電子的物質，自己的氧化數上升。常見：活性大的金屬、H₂、CO、Fe²⁺。', ex:'Fe₂O₃ + 3CO → 2Fe + 3CO₂ 中的 CO'},
+  {id:'oa',  x:720, y:390, label:'氧化劑', sub:'本身被還原', desc:'接受電子的物質，自己的氧化數下降。常見：O₂、Cl₂、KMnO₄、K₂Cr₂O₇。', ex:'MnO₄⁻ 在酸性溶液中被還原成 Mn²⁺'},
+  {id:'bal', x:450, y:480, label:'係數平衡', sub:'原子・電荷・電子守恆', desc:'平衡後原子數、電荷都守恆，而且失去的電子數＝得到的電子數。', ex:'2Al + 3Cu²⁺ → 2Al³⁺ + 3Cu（失 6e⁻＝得 6e⁻）'}
+];
+const MAP_LINKS = [
+  {a:'on', b:'ox',  t:.5, text:'上升'},
+  {a:'on', b:'red', t:.5, text:'下降'},
+  {a:'rx', b:'ox',  t:.5, text:'包含'},
+  {a:'rx', b:'red', t:.5, text:'包含'},
+  {a:'ra', b:'ox',  t:.5, text:'本身發生'},
+  {a:'oa', b:'red', t:.5, text:'本身發生'},
+  {a:'ra', b:'oa',  t:.67, text:'電子 e⁻ 轉移 →'},
+  {a:'rx', b:'bal', t:.45, text:'遵守'}
+];
+
+// 4) 模擬實驗用的金屬資料（M = 莫耳質量 g/mol；k = 示意用的相對速率）
+//    ⚠ 請教師確認：速率模型為「示意」（一級趨近、溫度每升 10 °C 速率約加倍），並非真實動力學數據。
+const METALS = [
+  {id:'Zn', name:'鋅 Zn', M:65.38, react:true,  ion:'Zn²⁺', k:1.0, color:'#b8c2cc'},
+  {id:'Fe', name:'鐵 Fe', M:55.85, react:true,  ion:'Fe²⁺', k:0.6, color:'#7b8794'},
+  {id:'Ag', name:'銀 Ag', M:107.87, react:false, ion:'Ag⁺', k:0,   color:'#eef2f6'}
+];
+const SIM_TASKS = [
+  '把金屬換成「銀 Ag」，會發生反應嗎？請用金屬活性（Zn > Fe > Cu > Ag）說明。',
+  '只提高溫度、其他變因不變，銅析出的「速率」與「最後的質量」各有什麼改變？',
+  '鋅片反應後，金屬片的總質量會增加還是減少？換成鐵片呢？試用莫耳質量（Zn 65.38、Fe 55.85、Cu 63.55）說明。',
+  '金屬質量很大、CuSO₄ 濃度很小時，哪一個是限量試劑？溶液顏色最後會怎樣？'
+];
+
+// 5) 點選題（a = 正確選項的位置，從 0 開始算；ex = 解析；g = 對應學習目標）
+const MCQ = {
+  basic: [
+    {id:'b1', g:'g1', q:'以「電子」的觀點，氧化反應是指物質……', opts:['得到電子','失去電子','得到氧','得到氫'], a:1, ex:'氧化＝失去電子（氧化數上升）；還原＝得到電子（氧化數下降）。'},
+    {id:'b2', g:'g1', q:'下列哪一個是氧化還原反應？', opts:['HCl + NaOH → NaCl + H₂O','AgNO₃ + NaCl → AgCl + NaNO₃','Zn + 2HCl → ZnCl₂ + H₂','CaCO₃ → CaO + CO₂'], a:2, ex:'Zn 由 0 升為 +2（被氧化），H 由 +1 降為 0（被還原）。其他選項各元素的氧化數都沒有改變。'},
+    {id:'b3', g:'g2', q:'H₂O₂（過氧化氫）中，O 的氧化數是多少？', opts:['−2','−1','0','+1'], a:1, ex:'H 為 +1：2(+1) + 2x = 0，x = −1。過氧化物中的 O 為 −1。'},
+    {id:'b4', g:'g1', q:'2Mg + O₂ → 2MgO 中，鎂發生了什麼變化？', opts:['被氧化，氧化數由 0 升為 +2','被還原，氧化數由 0 降為 −2','被氧化，氧化數由 +2 降為 0','沒有改變'], a:0, ex:'Mg 失去 2 個電子成為 Mg²⁺，氧化數 0 → +2，被氧化。'},
+    {id:'b5', g:'g2', q:'Fe₂O₃ 中，Fe 的氧化數是多少？', opts:['+2','+3','+6','−3'], a:1, ex:'2x + 3(−2) = 0，x = +3。'}
+  ],
+  adv: [
+    {id:'a1', g:'g2', q:'KMnO₄ 中，Mn 的氧化數是多少？', opts:['+2','+4','+6','+7'], a:3, ex:'(+1) + x + 4(−2) = 0，x = +7。'},
+    {id:'a2', g:'g2', q:'Zn + Cu²⁺ → Zn²⁺ + Cu 中，氧化劑是哪一個？', opts:['Zn','Cu²⁺','Zn²⁺','Cu'], a:1, ex:'Cu²⁺ 得到電子（+2 → 0）被還原，所以是氧化劑；Zn 是還原劑。'},
+    {id:'a3', g:'g2', q:'Cr₂O₇²⁻ 中，Cr 的氧化數是多少？', opts:['+3','+6','+7','+12'], a:1, ex:'2x + 7(−2) = −2，x = +6。'},
+    {id:'a4', g:'g2', q:'NaH（氫化鈉）中，H 的氧化數是多少？', opts:['+1','0','−1','−2'], a:2, ex:'Na 為 +1，所以 H 為 −1（金屬氫化物中 H 為 −1）。'},
+    {id:'a5', g:'g4', q:'把鐵釘放入藍色的硫酸銅溶液中，一段時間後可觀察到什麼？', opts:['鐵釘表面析出紅色的銅，溶液藍色變淡','溶液變成更深的藍色','產生大量氫氣','沒有任何變化'], a:0, ex:'Fe + Cu²⁺ → Fe²⁺ + Cu。鐵的活性比銅大，Cu²⁺ 被還原成銅附著在鐵釘上；Cu²⁺ 減少使藍色變淡。'}
+  ],
+  hard: [
+    {id:'h1', g:'g2', q:'2H₂O₂ → 2H₂O + O₂ 中，O 的變化為何？', opts:['只被氧化','只被還原','部分被氧化、部分被還原（自身氧化還原）','沒有發生氧化還原'], a:2, ex:'O 由 −1 部分升為 0（O₂）、部分降為 −2（H₂O），同一元素同時被氧化與還原，稱為自身氧化還原反應。'},
+    {id:'h2', g:'g3', q:'在酸性溶液中，1 mol MnO₄⁻ 還原成 Mn²⁺ 需要得到幾 mol 電子？', opts:['2','3','5','7'], a:2, ex:'Mn 由 +7 降為 +2，每個 Mn 得 5 個電子：MnO₄⁻ + 8H⁺ + 5e⁻ → Mn²⁺ + 4H₂O。'},
+    {id:'h3', g:'g4', q:'以 0.0200 M KMnO₄ 酸性溶液滴定 Fe²⁺，達終點時用去 20.0 mL。溶液中的 Fe²⁺ 有多少 mol？', opts:['4.00 × 10⁻⁴ mol','8.00 × 10⁻⁵ mol','2.00 × 10⁻³ mol','1.00 × 10⁻² mol'], a:2, ex:'n(MnO₄⁻) = 0.0200 × 0.0200 = 4.00 × 10⁻⁴ mol；MnO₄⁻ : Fe²⁺ = 1 : 5，所以 n(Fe²⁺) = 2.00 × 10⁻³ mol。'},
+    {id:'h4', g:'g2', q:'下列何者在氧化還原反應中「只能」當還原劑？', opts:['Fe³⁺','Fe²⁺','Fe','H₂O₂'], a:2, ex:'Fe 的氧化數 0 已是最低，只能升高（被氧化），所以只能當還原劑。Fe²⁺ 與 H₂O₂ 處於中間氧化數，可當氧化劑也可當還原劑。'},
+    {id:'h5', g:'g2', q:'SO₂ + 2H₂S → 3S + 2H₂O 中，SO₂ 扮演什麼角色？', opts:['氧化劑','還原劑','催化劑','既不是氧化劑也不是還原劑'], a:0, ex:'SO₂ 中 S 由 +4 降為 0，被還原，所以 SO₂ 是氧化劑；H₂S 中 S 由 −2 升為 0，是還原劑。'}
+  ]
+};
+
+// 6) 係數平衡題：每個物種寫成 ['化學式', 電荷]，例如 ['MnO4', -1] 代表 MnO₄⁻、['Cu(NO3)2', 0] 代表 Cu(NO₃)₂
+//    L = 反應物、R = 生成物、ans = 參考答案（程式會自動以原子與電荷守恆判斷，不一定要與 ans 完全相同）
+const BAL = {
+  basic: [
+    {id:'qb1', L:[['H2',0],['O2',0]], R:[['H2O',0]], ans:[2,1,2], hint:'先配 O：右邊需要 2 個 H₂O，再回頭配 H₂。'},
+    {id:'qb2', L:[['Mg',0],['O2',0]], R:[['MgO',0]], ans:[2,1,2], hint:'每個 Mg 失 2e⁻，每個 O₂ 得 4e⁻，所以需要 2 個 Mg。'},
+    {id:'qb3', L:[['Al',0],['O2',0]], R:[['Al2O3',0]], ans:[4,3,2], hint:'O 原子數的最小公倍數是 6：3 個 O₂ 對 2 個 Al₂O₃。'},
+    {id:'qb4', note:'高爐煉鐵', L:[['Fe2O3',0],['CO',0]], R:[['Fe',0],['CO2',0]], ans:[1,3,2,3], hint:'Fe：+3→0，每個 Fe₂O₃ 得 6e⁻；C：+2→+4，每個 CO 失 2e⁻，所以需要 3 個 CO。'}
+  ],
+  adv: [
+    {id:'qa1', L:[['Cu',0],['Ag',1]], R:[['Cu',2],['Ag',0]], ans:[1,2,1,2], hint:'電荷也要守恆：Cu 失 2e⁻，每個 Ag⁺ 只得 1e⁻。'},
+    {id:'qa2', L:[['Al',0],['Cu',2]], R:[['Al',3],['Cu',0]], ans:[2,3,2,3], hint:'Al 失 3e⁻、Cu²⁺ 得 2e⁻，最小公倍數為 6。'},
+    {id:'qa3', note:'丙烷燃燒', L:[['C3H8',0],['O2',0]], R:[['CO2',0],['H2O',0]], ans:[1,5,3,4], hint:'先配 C、再配 H，最後配 O。'},
+    {id:'qa4', note:'銅與稀硝酸', L:[['Cu',0],['HNO3',0]], R:[['Cu(NO3)2',0],['NO',0],['H2O',0]], ans:[3,8,3,2,4], hint:'Cu：0→+2（失 2e⁻）；N：+5→+2（得 3e⁻）。先讓 3Cu 對 2NO，再配硝酸根與水。'}
+  ],
+  hard: [
+    {id:'qh1', note:'酸性溶液', L:[['MnO4',-1],['Fe',2],['H',1]], R:[['Mn',2],['Fe',3],['H2O',0]], ans:[1,5,8,1,5,4], hint:'Mn：+7→+2 得 5e⁻；Fe：+2→+3 失 1e⁻。再用電荷守恆配 H⁺。'},
+    {id:'qh2', note:'酸性溶液', L:[['Cr2O7',-2],['Fe',2],['H',1]], R:[['Cr',3],['Fe',3],['H2O',0]], ans:[1,6,14,2,6,7], hint:'每個 Cr₂O₇²⁻ 有 2 個 Cr，每個 Cr 得 3e⁻，共得 6e⁻。'},
+    {id:'qh3', note:'酸性溶液', L:[['MnO4',-1],['C2O4',-2],['H',1]], R:[['Mn',2],['CO2',0],['H2O',0]], ans:[2,5,16,2,10,8], hint:'C：+3→+4，每個 C₂O₄²⁻ 失 2e⁻；Mn 得 5e⁻。最小公倍數為 10。'},
+    {id:'qh4', note:'銅與濃硝酸', L:[['Cu',0],['HNO3',0]], R:[['Cu(NO3)2',0],['NO2',0],['H2O',0]], ans:[1,4,1,2,2], hint:'N：+5→+4（得 1e⁻），所以 1 個 Cu 對應 2 個 NO₂。'}
+  ]
+};
+
+// 7) 挑戰任務（文字作答＋錄音）：hints 會一個一個打開；ref = 儲存後顯示的參考要點
+const CHALLENGES = [
+  {id:'ch1', icon:'🔥', title:'暖暖包為什麼會發熱？',
+   scene:'拋棄式暖暖包打開包裝後會慢慢變熱，成分主要有鐵粉、水、食鹽、活性碳等。<!-- 請教師確認：各品牌成分略有不同 -->',
+   task:'請說明暖暖包發熱的原因，指出反應中的氧化劑與還原劑，並寫出一個可以代表這個反應的化學方程式。',
+   hints:['想一想：打開包裝後，暖暖包接觸到空氣中的哪一種氣體？','鐵在反應中氧化數如何改變？可以簡化表示為鐵變成 Fe₂O₃。','4Fe + 3O₂ → 2Fe₂O₃：分別標出 Fe 與 O 的氧化數變化。'],
+   ref:'鐵粉與空氣中的氧氣發生氧化反應並放出熱量，可簡化表示為 4Fe + 3O₂ → 2Fe₂O₃。Fe：0 → +3，被氧化，是<b>還原劑</b>；O₂：0 → −2，被還原，是<b>氧化劑</b>。食鹽水與活性碳可幫助反應進行得較快。<!-- 請教師確認：實際產物為含水的鐵氧化物 -->'},
+  {id:'ch2', icon:'🕵️', title:'金屬活性偵探',
+   scene:'實驗桌上有鋅片、銅片、銀片，以及 ZnSO₄、CuSO₄、AgNO₃ 三種溶液。',
+   task:'請設計實驗，排出 Zn、Cu、Ag 的活性大小，說明你會觀察什麼現象，並寫出會發生反應的離子方程式。',
+   hints:['活性較大的金屬可以把活性較小金屬的離子還原成金屬。','試想：銅片放進 AgNO₃ 溶液、鋅片放進 CuSO₄ 溶液、銅片放進 ZnSO₄ 溶液，各會怎樣？','寫離子方程式時記得電荷守恆，例如 Cu 與 Ag⁺ 的係數比。'],
+   ref:'① 鋅片放入 CuSO₄：鋅片表面析出紅色銅，藍色變淡：Zn + Cu²⁺ → Zn²⁺ + Cu。② 銅片放入 AgNO₃：析出銀白色的銀，溶液漸呈藍色：Cu + 2Ag⁺ → Cu²⁺ + 2Ag。③ 銅片放入 ZnSO₄：無明顯變化。結論：活性 <b>Zn ＞ Cu ＞ Ag</b>。'},
+  {id:'ch3', icon:'🍺', title:'酒精檢測的顏色變化',
+   scene:'傳統的酒精檢測管利用酸性 K₂Cr₂O₇（橙色）與呼氣中的乙醇反應，橙色會轉變為含 Cr³⁺ 的綠色。<!-- 請教師確認：現今執法多用電化學式酒測器，此處為課本常見例子 -->',
+   task:'(1) Cr 的氧化數如何變化？(2) 乙醇在反應中扮演什麼角色？(3) 1 mol Cr₂O₇²⁻ 完全反應時共得到幾 mol 電子？',
+   hints:['先算 Cr₂O₇²⁻ 中 Cr 的氧化數：2x + 7(−2) = −2。','Cr 被還原，那麼另一個反應物乙醇是被氧化還是被還原？','每個 Cr₂O₇²⁻ 有 2 個 Cr。'],
+   ref:'(1) Cr：+6 → +3，被還原，K₂Cr₂O₇ 是<b>氧化劑</b>。(2) 乙醇被氧化（生成乙醛或乙酸），是<b>還原劑</b>。(3) 每個 Cr 得 3e⁻，1 mol Cr₂O₇²⁻ 含 2 mol Cr，共得 <b>6 mol</b> 電子。'}
+];
+
+// 8) 徽章
+const BADGES = [
+  {id:'reader',   icon:'📖', name:'概念探索者', desc:'讀完全部概念卡'},
+  {id:'mapper',   icon:'🕸️', name:'關係圖解讀者', desc:'點開關係圖所有概念'},
+  {id:'lab',      icon:'🧪', name:'小小實驗家', desc:'模擬實驗試過三種金屬'},
+  {id:'basic',    icon:'🥉', name:'基礎通關', desc:'基礎點選題全部答對'},
+  {id:'adv',      icon:'🥈', name:'進階通關', desc:'進階點選題全部答對'},
+  {id:'hard',     icon:'🥇', name:'挑戰通關', desc:'挑戰點選題全部答對'},
+  {id:'balancer', icon:'⚖️', name:'平衡大師', desc:'完成 6 題係數平衡'},
+  {id:'solver',   icon:'🧠', name:'問題解決者', desc:'完成全部挑戰任務'},
+  {id:'voice',    icon:'🎙️', name:'勇敢發聲', desc:'完成一次錄音回答'}
+];
+const LEVELS = [
+  {id:'basic', name:'🌱 基礎', desc:'定義與基本氧化數'},
+  {id:'adv',   name:'🌿 進階', desc:'氧化劑、還原劑與離子方程式'},
+  {id:'hard',  name:'🌳 挑戰', desc:'酸性溶液平衡與計算'}
+];
+/* ====================== 資料區結束，以下為程式 ====================== */
+
+const $ = s => document.querySelector(s);
+const KEY = 'redoxUDL_v1';
+const ALLMC = [...MCQ.basic, ...MCQ.adv, ...MCQ.hard];
+const ALLBAL = [...BAL.basic, ...BAL.adv, ...BAL.hard];
+let S = {read:{}, map:{}, metals:{}, mc:{}, bal:{}, ch:{}, chDone:{}, rec:{}, refl:'', simNote:'', stars:0, badges:{}, font:1, level:'basic', tab:'learn'};
+try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(S, JSON.parse(raw)); } catch (e) {}
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---- 提示訊息 ---- */
+const toastEl = $('#toast'); let toastT;
+function toast(msg){ toastEl.textContent = msg; toastEl.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => toastEl.classList.remove('show'), 2800); }
+
+/* ---- 字體大小 ---- */
+function applyFont(){ document.documentElement.style.setProperty('--fs', S.font); }
+$('#fsUp').addEventListener('click', () => { S.font = Math.min(1.5, +(S.font + .1).toFixed(2)); applyFont(); save(); });
+$('#fsDn').addEventListener('click', () => { S.font = Math.max(.8, +(S.font - .1).toFixed(2)); applyFont(); save(); });
+
+/* ---- 分頁籤 ---- */
+const TABS = ['learn','practice','challenge','record'];
+function showTab(t, focus){
+  if (!TABS.includes(t)) t = 'learn';
+  S.tab = t; save();
+  TABS.forEach(x => {
+    const b = $('#t-' + x), p = $('#p-' + x), on = x === t;
+    b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; p.hidden = !on;
+    if (on) { p.classList.remove('fade'); void p.offsetWidth; p.classList.add('fade'); }
+  });
+  if (focus) $('#t-' + t).focus();
+  if (location.hash !== '#' + t) history.replaceState(null, '', '#' + t);
+  if (t === 'record') refreshPreview();
+  if (t === 'learn') drawChart();
+}
+$('#tabs').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b) showTab(b.dataset.tab); });
+$('#tabs').addEventListener('keydown', e => {
+  const i = TABS.indexOf(S.tab);
+  if (e.key === 'ArrowRight') { e.preventDefault(); showTab(TABS[(i + 1) % 4], true); }
+  if (e.key === 'ArrowLeft') { e.preventDefault(); showTab(TABS[(i + 3) % 4], true); }
+});
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-go]'); if (!b) return;
+  const [t, id] = b.dataset.go.split(':');
+  showTab(t);
+  const el = document.getElementById(id); if (el) el.scrollIntoView({block:'start'});
+});
+window.addEventListener('hashchange', () => { const h = location.hash.slice(1); if (TABS.includes(h)) showTab(h); });
+
+/* ---- 學習目標與進度 ---- */
+$('#goalList').innerHTML = GOALS.map(g => `<li>${g.text}</li>`).join('');
+function items(){ // 所有可計入進度的任務
+  const list = [];
+  CONCEPTS.forEach(c => list.push({g:c.g, done:!!S.read[c.id]}));
+  list.push({g:'g4', done:Object.keys(S.metals).length >= 2});
+  ALLMC.forEach(q => list.push({g:q.g, done:!!(S.mc[q.id] && S.mc[q.id].ok)}));
+  ALLBAL.forEach(q => list.push({g:'g3', done:!!(S.bal[q.id] && S.bal[q.id].ok)}));
+  CHALLENGES.forEach(c => list.push({g:'g4', done:!!S.chDone[c.id]}));
+  return list;
+}
+function updateProgress(){
+  const all = items(), d = all.filter(x => x.done).length, pct = Math.round(d / all.length * 100);
+  $('#pfill').style.width = pct + '%'; $('#pPct').textContent = pct + '%'; $('#pbar').setAttribute('aria-valuenow', pct);
+  $('#goalProg').innerHTML = GOALS.map(g => {
+    const it = all.filter(x => x.g === g.id), p = it.length ? Math.round(it.filter(x => x.done).length / it.length * 100) : 0;
+    return `<div class="row"><span>${g.short}</span><div class="meter" role="progressbar" aria-label="${g.short}進度" aria-valuenow="${p}" aria-valuemin="0" aria-valuemax="100"><i style="width:${p}%"></i></div><b>${p}%</b></div>`;
+  }).join('');
+  $('#starN').textContent = S.stars;
+  checkBadges();
+}
+
+/* ---- 徽章 ---- */
+function badgeRules(){
+  const lvOk = lv => MCQ[lv].every(q => S.mc[q.id] && S.mc[q.id].ok);
+  return {
+    reader: CONCEPTS.every(c => S.read[c.id]),
+    mapper: MAP_NODES.every(n => S.map[n.id]),
+    lab: METALS.every(m => S.metals[m.id]),
+    basic: lvOk('basic'), adv: lvOk('adv'), hard: lvOk('hard'),
+    balancer: ALLBAL.filter(q => S.bal[q.id] && S.bal[q.id].ok).length >= 6,
+    solver: CHALLENGES.every(c => S.chDone[c.id]),
+    voice: Object.keys(S.rec).length > 0
+  };
+}
+function checkBadges(){
+  const r = badgeRules();
+  BADGES.forEach(b => { if (r[b.id] && !S.badges[b.id]) { S.badges[b.id] = true; save(); toast(`🏅 獲得徽章：${b.icon} ${b.name}！`); } });
+  $('#badgeGrid').innerHTML = BADGES.map(b => `<div class="badge ${S.badges[b.id] ? 'got' : ''}"><span class="bi" aria-hidden="true">${b.icon}</span><b>${b.name}</b><span>${S.badges[b.id] ? '已獲得' : b.desc}</span></div>`).join('');
+}
+
+/* ---- 概念卡 ---- */
+function renderConcepts(){
+  $('#conceptGrid').innerHTML = CONCEPTS.map(c => `<article class="card concept fade">
+    <h3><span class="ic" aria-hidden="true">${c.icon}</span>${c.title}</h3>
+    <div>${c.body}</div>
+    <div class="ex"><b>具體例子：</b><br>${c.ex}</div>
+    <button class="done-btn" data-read="${c.id}" aria-pressed="${!!S.read[c.id]}">${S.read[c.id] ? '✅ 已讀懂' : '☐ 我讀懂了'}</button>
+  </article>`).join('');
+}
+$('#conceptGrid').addEventListener('click', e => {
+  const b = e.target.closest('[data-read]'); if (!b) return;
+  const id = b.dataset.read; S.read[id] = !S.read[id]; save();
+  b.setAttribute('aria-pressed', !!S.read[id]); b.textContent = S.read[id] ? '✅ 已讀懂' : '☐ 我讀懂了';
+  updateProgress();
+});
+
+/* ---- 概念關係圖 ---- */
+function renderMap(){
+  const N = id => MAP_NODES.find(n => n.id === id), W = 210, H = 70;
+  const links = MAP_LINKS.map(l => {
+    const a = N(l.a), b = N(l.b), lx = a.x + (b.x - a.x) * l.t, ly = a.y + (b.y - a.y) * l.t;
+    const tw = l.text.length * 15 + 16;
+    return `<line class="lk" x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}"/>
+      <rect x="${lx - tw / 2}" y="${ly - 13}" width="${tw}" height="24" rx="8" fill="#081a11"/>
+      <text class="lt" x="${lx}" y="${ly + 5}" text-anchor="middle">${l.text}</text>`;
+  }).join('');
+  const nodes = MAP_NODES.map(n => `<g class="node ${S.map[n.id] ? 'seen' : ''}" data-node="${n.id}" tabindex="0" role="button" aria-label="${n.label}：${n.sub}">
+      <rect x="${n.x - W / 2}" y="${n.y - H / 2}" width="${W}" height="${H}" rx="16"/>
+      <text x="${n.x}" y="${n.y - 4}" text-anchor="middle" font-size="22" font-weight="800">${n.label}</text>
+      <text x="${n.x}" y="${n.y + 22}" text-anchor="middle" font-size="15" fill="#a9c9b6">${n.sub}</text></g>`).join('');
+  $('#map').innerHTML = `<svg viewBox="40 15 820 510" role="group" aria-label="氧化還原概念關係圖">
+    
+    ${links}${nodes}</svg>`;
+}
+function pickNode(id){
+  const n = MAP_NODES.find(x => x.id === id); if (!n) return;
+  S.map[id] = true; save();
+  document.querySelectorAll('.node').forEach(g => { g.classList.toggle('on', g.dataset.node === id); if (S.map[g.dataset.node]) g.classList.add('seen'); });
+  const rel = MAP_LINKS.filter(l => l.a === id || l.b === id).map(l => {
+    const o = MAP_NODES.find(x => x.id === (l.a === id ? l.b : l.a));
+    return `<li>${l.a === id ? n.label : o.label} —「${l.text}」— ${l.a === id ? o.label : n.label}</li>`;
+  }).join('');
+  const d = $('#mapDetail'); d.classList.remove('fade'); void d.offsetWidth; d.classList.add('fade');
+  d.innerHTML = `<h3>${n.label}</h3><p>${n.desc}</p><div class="ex"><b>例子：</b> ${n.ex}</div><h4>相關連結</h4><ul>${rel}</ul>`;
+  updateProgress();
+}
+$('#map').addEventListener('click', e => { const g = e.target.closest('[data-node]'); if (g) pickNode(g.dataset.node); });
+$('#map').addEventListener('keydown', e => { const g = e.target.closest('[data-node]'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); pickNode(g.dataset.node); } });
+
+/* ---- 模擬實驗 ---- */
+// 反應：M(s) + Cu²⁺(aq) → M²⁺(aq) + Cu(s)，Zn、Fe 與 Cu²⁺ 的莫耳比皆為 1：1；Ag 的活性小於 Cu，不反應。
+const CU = 63.55, VOL = 0.100, K0 = 0.35; // CU：銅莫耳質量；VOL：溶液體積（L）；K0：示意速率常數（請教師確認：僅為示意）
+const sim = {metal:'Zn', temp:25, mass:2, conc:.5, t:0, prev:null, playing:false};
+function simCalc(p){
+  const m = METALS.find(x => x.id === p.metal), nM = p.mass / m.M, nCu = p.conc * VOL;
+  if (!m.react) return {m, nM, nCu, xmax:0, k:0, x:0};
+  const xmax = Math.min(nM, nCu);
+  const k = K0 * m.k * Math.pow(2, (p.temp - 25) / 10) * Math.sqrt(p.conc / .5);
+  return {m, nM, nCu, xmax, k, x:xmax * (1 - Math.exp(-k * p.t))};
+}
+function fmt(n, d){ return n.toFixed(d); }
+$('#metalSeg').innerHTML = METALS.map(m => `<button data-metal="${m.id}" aria-pressed="${m.id === sim.metal}">${m.name}</button>`).join('');
+$('#metalSeg').addEventListener('click', e => {
+  const b = e.target.closest('[data-metal]'); if (!b) return;
+  keepPrev(); sim.metal = b.dataset.metal; sim.t = 0;
+  document.querySelectorAll('#metalSeg button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  S.metals[sim.metal] = true; save(); updateProgress(); updateSim();
+});
+function keepPrev(){ sim.prev = {metal:sim.metal, temp:sim.temp, mass:sim.mass, conc:sim.conc}; }
+[['sTemp','temp'],['sMass','mass'],['sConc','conc']].forEach(([id, key]) => {
+  const el = document.getElementById(id);
+  el.addEventListener('pointerdown', keepPrev); el.addEventListener('keydown', e => { if (!e.repeat) keepPrev(); });
+  el.addEventListener('input', () => { sim[key] = +el.value; updateSim(); });
+});
+$('#sTime').addEventListener('input', e => { sim.t = +e.target.value; updateSim(); });
+$('#simReset').addEventListener('click', () => { sim.t = 0; updateSim(); });
+$('#simPlay').addEventListener('click', () => {
+  S.metals[sim.metal] = true; save(); updateProgress();
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { sim.t = 10; updateSim(); return; }
+  if (sim.playing) return;
+  sim.playing = true; sim.t = 0; const t0 = performance.now();
+  const step = now => { sim.t = Math.min(10, (now - t0) / 500); updateSim(); if (sim.t < 10) requestAnimationFrame(step); else sim.playing = false; };
+  requestAnimationFrame(step);
+});
+function updateSim(){
+  $('#oTemp').textContent = sim.temp + ' °C'; $('#oMass').textContent = fmt(sim.mass, 1) + ' g';
+  $('#oConc').textContent = fmt(sim.conc, 1) + ' M'; $('#oTime').textContent = fmt(sim.t, 1) + ' 分鐘';
+  $('#sTime').value = sim.t;
+  const r = simCalc(sim), m = r.m;
+  const cuLeft = (r.nCu - r.x) / VOL, ionC = r.x / VOL, cuMass = r.x * CU, metLeft = sim.mass - r.x * m.M;
+  // 燒杯
+  const blueA = .12 + .78 * Math.min(1, cuLeft / 1), greenA = m.id === 'Fe' ? .35 * Math.min(1, ionC / 1) : 0;
+  const stripW = 6 + 44 * Math.max(0, metLeft) / 5; // 金屬片寬度代表剩餘金屬質量
+  const coat = r.xmax ? Math.min(1, cuMass / 1.2) : 0, pile = Math.min(40, cuMass * 7);
+  $('#beaker').innerHTML = `<svg viewBox="0 0 300 330" role="img" aria-label="燒杯示意：溶液藍色深淺代表銅離子濃度，金屬片上紅褐色代表析出的銅">
+    <rect x="248" y="40" width="16" height="200" rx="8" fill="#0c2618" stroke="#2a5a40"/>
+    <rect x="252" y="${232 - 180 * (sim.temp - 0) / 70}" width="8" height="${180 * sim.temp / 70 + 4}" rx="4" fill="#fb7185"/>
+    <circle cx="256" cy="246" r="12" fill="#fb7185"/><text x="256" y="280" text-anchor="middle" font-size="16" fill="#ecf8f1">${sim.temp}°C</text>
+    <path d="M40 60 L40 290 Q40 305 55 305 L205 305 Q220 305 220 290 L220 60" fill="none" stroke="#cfe7d9" stroke-width="4"/>
+    <rect x="43" y="120" width="174" height="182" fill="rgba(37,99,235,${blueA.toFixed(3)})"/>
+    <rect x="43" y="120" width="174" height="182" fill="rgba(74,222,128,${greenA.toFixed(3)})"/>
+    <rect x="${130 - stripW / 2}" y="40" width="${stripW}" height="258" rx="3" fill="${m.color}"/>
+    <rect x="${128 - stripW / 2}" y="120" width="${stripW + 4}" height="178" rx="3" fill="#b45309" opacity="${(coat * .85).toFixed(2)}"/>
+    <ellipse cx="130" cy="300" rx="${(pile * 1.6).toFixed(1)}" ry="${(pile / 5).toFixed(1)}" fill="#c2410c" opacity="${pile ? .9 : 0}"/>
+    <text x="130" y="30" text-anchor="middle" font-size="18" font-weight="700" fill="#ecf8f1">${m.id}</text>
+    <text x="130" y="325" text-anchor="middle" font-size="14" fill="#a9c9b6">CuSO₄(aq) 100 mL</text></svg>`;
+  // 方程式與數據
+  $('#simEq').innerHTML = m.react
+    ? `${m.id}(s) + Cu²⁺(aq) → ${m.ion}(aq) + Cu(s)　<span class="mut small">${m.id} 被氧化（還原劑），Cu²⁺ 被還原（氧化劑）</span>`
+    : `Ag(s) + Cu²⁺(aq) → <b>不反應</b>　<span class="mut small">Ag 的活性比 Cu 小，無法把 Cu²⁺ 還原</span>`;
+  const lim = !m.react ? '—（不反應）' : Math.abs(r.nM - r.nCu) < 1e-9 ? '恰好完全反應' : r.nM < r.nCu ? `${m.id}（金屬會用完）` : 'Cu²⁺（藍色會褪去）';
+  const dMass = r.x * (CU - m.M);
+  $('#simRead').innerHTML = [
+    [fmt(cuMass, 2) + ' g', '析出的銅'],
+    [fmt(cuLeft, 3) + ' M', '剩餘 Cu²⁺ 濃度'],
+    [m.react ? fmt(ionC, 3) + ' M' : '0 M', `生成 ${m.ion} 濃度`],
+    [(dMass >= 0 ? '+' : '') + fmt(dMass, 2) + ' g', '金屬片總質量變化*'],
+    [lim, '限量試劑']
+  ].map(([v, l]) => `<div><b>${v}</b><span>${l}</span></div>`).join('') +
+  `<p class="small mut" style="grid-column:1/-1;margin:0">* 假設析出的銅全部附著在金屬片上。曲線的快慢為示意模型，最終質量依化學計量計算。</p>`;
+  drawChart();
+}
+const chartEl = $('#chart');
+function drawChart(){
+  const W = chartEl.clientWidth, H = chartEl.clientHeight; if (!W || !H) return;
+  const pl = 46, pr = 12, pt = 14, pb = 38, iw = W - pl - pr, ih = H - pt - pb, YM = 6;
+  const X = t => pl + t / 10 * iw, Y = g => pt + ih - g / YM * ih;
+  const curve = p => { const pts = []; for (let i = 0; i <= 60; i++) { const t = i / 6, r = simCalc(Object.assign({}, p, {t})); pts.push(`${X(t).toFixed(1)},${Y(r.x * CU).toFixed(1)}`); } return pts.join(' '); };
+  const narrow = W < 360;
+  let g = '';
+  for (let v = 0; v <= YM; v += 2) g += `<line x1="${pl}" x2="${W - pr}" y1="${Y(v)}" y2="${Y(v)}" stroke="#1d3d2c"/><text x="${pl - 8}" y="${Y(v) + 5}" text-anchor="end" font-size="13" fill="#a9c9b6">${v}</text>`;
+  for (let t = 0; t <= 10; t += narrow ? 5 : 2) g += `<text x="${X(t)}" y="${H - pb + 20}" text-anchor="middle" font-size="13" fill="#a9c9b6">${t}</text>`;
+  g += `<text x="${pl + iw / 2}" y="${H - 4}" text-anchor="middle" font-size="13" fill="#a9c9b6">時間（分鐘）</text>`;
+  g += `<text x="12" y="${pt + ih / 2}" text-anchor="middle" font-size="13" fill="#a9c9b6" transform="rotate(-90 12 ${pt + ih / 2})">析出銅（g）</text>`;
+  if (sim.prev) g += `<polyline points="${curve(sim.prev)}" fill="none" stroke="#a9c9b6" stroke-width="2" stroke-dasharray="6 5" opacity=".7"/>`;
+  g += `<polyline points="${curve(sim)}" fill="none" stroke="#4ade80" stroke-width="3"/>`;
+  const r = simCalc(sim);
+  g += `<line x1="${X(sim.t)}" x2="${X(sim.t)}" y1="${pt}" y2="${pt + ih}" stroke="#fbbf24" stroke-dasharray="3 4"/><circle cx="${X(sim.t)}" cy="${Y(r.x * CU)}" r="6" fill="#fbbf24"/>`;
+  chartEl.innerHTML = g;
+}
+const chartRO = new ResizeObserver(drawChart); chartRO.observe(chartEl);
+$('#simTasks').innerHTML = SIM_TASKS.map(t => `<li>${t}</li>`).join('');
+const simNote = $('#simNote'); simNote.value = S.simNote || '';
+simNote.addEventListener('input', () => { S.simNote = simNote.value; save(); });
+
+/* ---- 練習：難度、點選題、係數平衡 ---- */
+function renderLevels(){
+  $('#levelSeg').innerHTML = LEVELS.map(l => {
+    const n = MCQ[l.id].filter(q => S.mc[q.id] && S.mc[q.id].ok).length + BAL[l.id].filter(q => S.bal[q.id] && S.bal[q.id].ok).length;
+    const tot = MCQ[l.id].length + BAL[l.id].length;
+    return `<button data-level="${l.id}" aria-pressed="${S.level === l.id}"><b>${l.name}</b><small>${l.desc}・完成 ${n}/${tot}</small></button>`;
+  }).join('');
+}
+$('#levelSeg').addEventListener('click', e => { const b = e.target.closest('[data-level]'); if (!b) return; S.level = b.dataset.level; save(); renderPractice(); });
+function renderPractice(){ renderLevels(); renderMC(); renderBal(); }
+function renderMC(){
+  $('#mcList').innerHTML = MCQ[S.level].map((q, i) => {
+    const st = S.mc[q.id] || {};
+    const fb = st.ok ? `<p class="fb ok">✅ 答對了！${q.ex}</p>` : (st.tries ? `<p class="fb no">❌ 再想想看。${st.tries >= 2 ? '提示：' + q.ex : ''}</p>` : '<p class="fb"></p>');
+    return `<article class="card fade" id="q-${q.id}"><h4>${i + 1}. ${q.q}</h4>
+      <div class="opts" role="group" aria-label="第 ${i + 1} 題選項">${q.opts.map((o, j) => {
+        const cls = st.ok && j === q.a ? 'right' : (st.wrong || []).includes(j) ? 'wrong' : '';
+        return `<button class="opt ${cls}" data-mc="${q.id}" data-j="${j}" ${st.ok ? 'aria-disabled="true"' : ''}>${'ABCD'[j]}. ${o}</button>`;
+      }).join('')}</div><div aria-live="polite">${fb}</div></article>`;
+  }).join('');
+}
+$('#mcList').addEventListener('click', e => {
+  const b = e.target.closest('[data-mc]'); if (!b) return;
+  const q = ALLMC.find(x => x.id === b.dataset.mc), j = +b.dataset.j, st = S.mc[q.id] || (S.mc[q.id] = {tries:0, wrong:[]});
+  if (st.ok) return;
+  st.pick = j; st.tries++;
+  if (j === q.a) { st.ok = true; if (st.tries === 1) { S.stars++; toast('⭐ 一次就答對，獲得 1 顆星！'); } else toast('✅ 答對了！'); }
+  else if (!st.wrong.includes(j)) st.wrong.push(j);
+  save(); renderMC(); renderLevels(); updateProgress();
+  const nb = document.querySelector(`[data-mc="${q.id}"][data-j="${j}"]`); if (nb) nb.focus();
+});
+
+// 化學式解析：'Cu(NO3)2' → {Cu:1, N:2, O:6}
+function parseF(f){
+  let i = 0;
+  const num = () => { let s = ''; while (i < f.length && /\d/.test(f[i])) s += f[i++]; return s ? +s : 1; };
+  const group = () => {
+    const m = {};
+    while (i < f.length) {
+      if (f[i] === '(') { i++; const g = group(); i++; const n = num(); for (const k in g) m[k] = (m[k] || 0) + g[k] * n; }
+      else if (f[i] === ')') return m;
+      else { let el = f[i++]; while (i < f.length && /[a-z]/.test(f[i])) el += f[i++]; const n = num(); m[el] = (m[el] || 0) + n; }
+    }
+    return m;
+  };
+  return group();
+}
+const SUBS = '₀₁₂₃₄₅₆₇₈₉', SUPS = {'1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶'};
+const spH = ([f, c]) => f.replace(/(\d+)/g, '<sub>$1</sub>') + (c ? `<sup>${Math.abs(c) > 1 ? Math.abs(c) : ''}${c > 0 ? '+' : '−'}</sup>` : '');
+const spT = ([f, c]) => f.replace(/\d/g, d => SUBS[d]) + (c ? (Math.abs(c) > 1 ? SUPS[Math.abs(c)] : '') + (c > 0 ? '⁺' : '⁻') : '');
+const gcd = (a, b) => b ? gcd(b, a % b) : a;
+function balState(q){ const st = S.bal[q.id] || (S.bal[q.id] = {c:[...q.L, ...q.R].map(() => 1)}); return st; }
+function balCount(q, c){
+  const els = [], L = {}, R = {}; let qL = 0, qR = 0;
+  q.L.forEach((s, i) => { const p = parseF(s[0]); for (const k in p) { if (!els.includes(k)) els.push(k); L[k] = (L[k] || 0) + p[k] * c[i]; } qL += s[1] * c[i]; });
+  q.R.forEach((s, i) => { const p = parseF(s[0]), n = c[q.L.length + i]; for (const k in p) { if (!els.includes(k)) els.push(k); R[k] = (R[k] || 0) + p[k] * n; } qR += s[1] * n; });
+  const charged = [...q.L, ...q.R].some(s => s[1]);
+  const ok = els.every(k => (L[k] || 0) === (R[k] || 0)) && qL === qR;
+  return {els, L, R, qL, qR, charged, ok};
+}
+function eqText(q, c){
+  const side = (arr, off) => arr.map((s, i) => (c[off + i] > 1 ? c[off + i] : '') + spT(s)).join(' + ');
+  return side(q.L, 0) + ' → ' + side(q.R, q.L.length);
+}
+function renderBal(){
+  $('#balList').innerHTML = BAL[S.level].map((q, n) => {
+    const st = balState(q), all = [...q.L, ...q.R];
+    const terms = all.map((s, i) => `${i === q.L.length ? '<span class="arrow" aria-label="生成">→</span>' : (i ? '<span>+</span>' : '')}
+      <div class="term"><div class="step"><button data-bal="${q.id}" data-k="${i}" data-d="-1" aria-label="減少 ${spT(s)} 的係數">−</button><output id="o-${q.id}-${i}">${st.c[i]}</output><button data-bal="${q.id}" data-k="${i}" data-d="1" aria-label="增加 ${spT(s)} 的係數">＋</button></div><span class="sp">${spH(s)}</span></div>`).join('');
+    return `<article class="card fade" id="bal-${q.id}"><h4>第 ${n + 1} 題${q.note ? `（${q.note}）` : ''}</h4>
+      <div class="eq">${terms}</div><div id="cnt-${q.id}"></div>
+      <div class="row" style="margin-top:10px"><button class="pri" data-balcheck="${q.id}" ${st.ok ? 'disabled' : ''}>${st.ok ? '✅ 已完成' : '檢查答案'}</button><button data-balhint="${q.id}">💡 提示</button></div>
+      <div id="hint-${q.id}" hidden class="hint">${q.hint}</div>
+      <p class="fb ${st.ok ? 'ok' : ''}" id="fb-${q.id}" aria-live="polite">${st.ok ? '✅ 平衡正確！' : ''}</p></article>`;
+  }).join('');
+  BAL[S.level].forEach(updateBal);
+}
+function updateBal(q){
+  const st = balState(q), r = balCount(q, st.c);
+  st.c.forEach((v, i) => { const o = document.getElementById(`o-${q.id}-${i}`); if (o) o.textContent = v; });
+  const row = (name, a, b) => `<tr><th scope="row">${name}</th><td>${a}</td><td>${b}</td><td class="${a === b ? 'okc' : 'noc'}">${a === b ? '✓' : '✗'}</td></tr>`;
+  document.getElementById('cnt-' + q.id).innerHTML = `<div class="scroll"><table class="cnt"><caption class="small mut" style="text-align:left">即時檢查</caption><thead><tr><th>項目</th><th>反應物</th><th>生成物</th><th>守恆</th></tr></thead><tbody>
+    ${r.els.map(k => row(k, r.L[k] || 0, r.R[k] || 0)).join('')}${r.charged ? row('電荷', r.qL, r.qR) : ''}</tbody></table></div>`;
+}
+$('#balList').addEventListener('click', e => {
+  const b = e.target.closest('[data-bal]');
+  if (b) { const q = ALLBAL.find(x => x.id === b.dataset.bal), st = balState(q); if (st.ok) return; const k = +b.dataset.k; st.c[k] = Math.min(30, Math.max(1, st.c[k] + +b.dataset.d)); save(); updateBal(q); return; }
+  const h = e.target.closest('[data-balhint]');
+  if (h) { const el = document.getElementById('hint-' + h.dataset.balhint); el.hidden = !el.hidden; return; }
+  const c = e.target.closest('[data-balcheck]');
+  if (c) {
+    const q = ALLBAL.find(x => x.id === c.dataset.balcheck), st = balState(q), r = balCount(q, st.c), fb = document.getElementById('fb-' + q.id);
+    st.tries = (st.tries || 0) + 1;
+    if (!r.ok) { fb.className = 'fb no'; fb.textContent = '❌ 還沒平衡，請看表格中打 ✗ 的項目。'; }
+    else if (st.c.reduce(gcd) !== 1) { fb.className = 'fb no'; fb.textContent = '⚠️ 已經平衡了，但請化為最簡整數比。'; }
+    else {
+      st.ok = true; fb.className = 'fb ok'; fb.textContent = '✅ 平衡正確！';
+      if (st.tries === 1) { S.stars++; toast('⭐ 一次就平衡成功，獲得 1 顆星！'); } else toast('✅ 平衡正確！');
+      c.disabled = true; c.textContent = '✅ 已完成';
+    }
+    save(); renderLevels(); updateProgress();
+  }
+});
+
+/* ---- 挑戰任務（文字＋錄音） ---- */
+function renderChal(){
+  $('#chalList').innerHTML = CHALLENGES.map(c => `<article class="card chal fade" id="ch-${c.id}">
+    <h3>${c.icon} ${c.title}</h3>
+    <div class="scene"><b>情境：</b>${c.scene}</div>
+    <p><b>任務：</b>${c.task}</p>
+    <div class="row" id="hb-${c.id}"><button data-hint="${c.id}">💡 給我一個提示（0/${c.hints.length}）</button></div>
+    <ol id="hl-${c.id}" class="small"></ol>
+    <label for="ta-${c.id}">✍️ 我的回答</label>
+    <textarea id="ta-${c.id}" data-ch="${c.id}" placeholder="寫下你的推理過程……"></textarea>
+    <div class="rec"><button data-rec="${c.id}" id="rb-${c.id}">🎙️ 開始錄音</button><span id="rs-${c.id}" class="small mut" aria-live="polite"></span></div>
+    <div class="rec" id="ra-${c.id}" hidden><audio controls id="au-${c.id}"></audio><button data-recdl="${c.id}">⬇️ 下載錄音</button></div>
+    <div class="row"><button class="pri" data-chsave="${c.id}">💾 儲存回答</button></div>
+    <div class="ref" id="ref-${c.id}" ${S.chDone[c.id] ? '' : 'hidden'}><b>📌 參考要點（請和你的回答比較）：</b><br>${c.ref}</div>
+  </article>`).join('');
+  CHALLENGES.forEach(c => { document.getElementById('ta-' + c.id).value = S.ch[c.id] || ''; });
+}
+const hintN = {};
+$('#chalList').addEventListener('input', e => { const t = e.target.closest('[data-ch]'); if (t) { S.ch[t.dataset.ch] = t.value; save(); } });
+$('#chalList').addEventListener('click', e => {
+  const h = e.target.closest('[data-hint]');
+  if (h) { const c = CHALLENGES.find(x => x.id === h.dataset.hint), n = hintN[c.id] = Math.min(c.hints.length, (hintN[c.id] || 0) + 1);
+    document.getElementById('hl-' + c.id).innerHTML = c.hints.slice(0, n).map(x => `<li>${x}</li>`).join('');
+    h.textContent = n >= c.hints.length ? '💡 提示已全部打開' : `💡 再給我一個提示（${n}/${c.hints.length}）`; return; }
+  const s = e.target.closest('[data-chsave]');
+  if (s) { const id = s.dataset.chsave, txt = (S.ch[id] || '').trim();
+    if (txt.length < 10 && !S.rec[id]) { toast('✍️ 請先寫下至少 10 個字，或完成錄音。'); return; }
+    if (!S.chDone[id]) { S.chDone[id] = true; S.stars++; toast('⭐ 完成挑戰任務，獲得 1 顆星！'); } else toast('💾 已儲存');
+    save(); document.getElementById('ref-' + id).hidden = false; updateProgress(); return; }
+  const r = e.target.closest('[data-rec]'); if (r) { toggleRec(r.dataset.rec); return; }
+  const d = e.target.closest('[data-recdl]'); if (d) { const rc = recs[d.dataset.recdl]; if (rc && rc.blob) saveFile(`錄音_${d.dataset.recdl}.${rc.ext}`, rc.blob); }
+});
+const recs = {};
+async function toggleRec(id){
+  const st = document.getElementById('rs-' + id), btn = document.getElementById('rb-' + id);
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === 'undefined') {
+    st.textContent = '⚠️ 這個瀏覽器（或嵌入環境）不支援錄音。建議使用新版 Chrome、Edge 或 Safari 直接開啟網頁，或改用文字作答。'; return;
+  }
+  const r = recs[id] || (recs[id] = {});
+  if (r.mr && r.mr.state === 'recording') { r.mr.stop(); return; }
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({audio:true});
+    const chunks = []; const mr = new MediaRecorder(stream); r.mr = mr;
+    mr.ondataavailable = ev => { if (ev.data.size) chunks.push(ev.data); };
+    mr.onstop = () => {
+      stream.getTracks().forEach(t => t.stop()); clearInterval(r.timer);
+      const type = mr.mimeType || 'audio/webm'; r.blob = new Blob(chunks, {type}); r.ext = /mp4|m4a|aac/.test(type) ? 'm4a' : 'webm';
+      if (r.url) URL.revokeObjectURL(r.url); r.url = URL.createObjectURL(r.blob);
+      document.getElementById('au-' + id).src = r.url; document.getElementById('ra-' + id).hidden = false;
+      btn.textContent = '🎙️ 重新錄音'; st.textContent = '✅ 錄音完成，可以按播放鍵回放。（錄音只暫存在這個頁面，重新整理就會消失，請記得下載）';
+      S.rec[id] = true; save(); updateProgress();
+    };
+    mr.start(); const t0 = Date.now();
+    btn.innerHTML = '<span class="dot" aria-hidden="true"></span> ⏹ 停止錄音';
+    r.timer = setInterval(() => { const s = Math.floor((Date.now() - t0) / 1000); st.textContent = `錄音中… ${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}（最長 3 分鐘）`; if (s >= 180 && mr.state === 'recording') mr.stop(); }, 500);
+  } catch (err) {
+    st.textContent = err && err.name === 'NotFoundError' ? '⚠️ 找不到麥克風裝置，請改用文字作答。'
+      : '⚠️ 無法使用麥克風：可能是權限被拒絕，或網頁被嵌入在不允許錄音的環境中。請在瀏覽器網址列允許麥克風，或直接開啟網頁網址，也可以改用文字作答。';
+  }
+}
+
+/* ---- 紀錄、下載、複製 ---- */
+let dlCap = null;
+try { if (window.claude && typeof window.claude.use === 'function') window.claude.use('downloads').then(d => { dlCap = d; }).catch(() => {}); } catch (e) {}
+async function saveFile(name, data){
+  const msg = $('#dlMsg');
+  if (dlCap) {
+    try { await dlCap.save({filename:name, data}); toast('⬇️ 已開始下載'); return; }
+    catch (e) { if (e && e.code === 'declined') { toast('已取消下載'); return; } }
+  }
+  try {
+    const blob = data instanceof Blob ? data : new Blob([data], {type:'text/plain;charset=utf-8'});
+    const u = URL.createObjectURL(blob), a = document.createElement('a');
+    a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(u), 5000);
+    msg.textContent = '若沒有出現下載檔案，請改按「📋 複製文字」，貼到 Google 文件或記事本後繳交。';
+  } catch (e) { msg.textContent = '下載失敗，請改用「📋 複製文字」。'; }
+}
+function pad(n){ return String(n).padStart(2, '0'); }
+function buildRecord(){
+  const d = new Date(), L = [];
+  const name = $('#stuName').value.trim() || '（未填）', seat = $('#stuSeat').value.trim() || '（未填）';
+  const all = items(), pct = Math.round(all.filter(x => x.done).length / all.length * 100);
+  L.push('氧化還原反應 學習紀錄', '========================', `姓名：${name}　座號：${seat}`,
+    `產生時間：${d.getFullYear()}/${pad(d.getMonth() + 1)}/${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`,
+    `整體進度：${pct}%　星星：${S.stars} 顆`, `徽章：${BADGES.filter(b => S.badges[b.id]).map(b => b.name).join('、') || '尚未獲得'}`, '');
+  L.push('【一、概念學習】', `已讀懂：${CONCEPTS.filter(c => S.read[c.id]).map(c => c.title).join('；') || '無'}`, '');
+  L.push('【二、模擬實驗】', `試過的金屬：${METALS.filter(m => S.metals[m.id]).map(m => m.name).join('、') || '無'}`, `觀察與推論：${S.simNote || '（未填寫）'}`, '');
+  L.push('【三、點選題】');
+  LEVELS.forEach(l => { L.push(`〔${l.name.replace(/^\S+\s/, '')}〕`); MCQ[l.id].forEach((q, i) => {
+    const st = S.mc[q.id]; const res = !st ? '未作答' : st.ok ? (st.tries === 1 ? '第一次就答對' : `嘗試 ${st.tries} 次後答對`) : `尚未答對（已試 ${st.tries} 次）`;
+    L.push(`${i + 1}. ${q.q}`, `   最後選擇：${st && st.pick != null ? 'ABCD'[st.pick] + '. ' + q.opts[st.pick] : '—'}　結果：${res}`); }); });
+  L.push('', '【四、係數平衡】');
+  LEVELS.forEach(l => BAL[l.id].forEach(q => { const st = S.bal[q.id];
+    L.push(`${l.name.replace(/^\S+\s/, '')}｜${st ? eqText(q, st.c) : eqText(q, [...q.L, ...q.R].map(() => 1))}　→ ${st && st.ok ? '平衡正確' : st && st.tries ? '尚未完成' : '未作答'}`); }));
+  L.push('', '【五、挑戰任務】');
+  CHALLENGES.forEach((c, i) => L.push(`${i + 1}. ${c.title}`, `   回答：${(S.ch[c.id] || '（未填寫）').replace(/\n/g, '\n   ')}`, `   錄音：${S.rec[c.id] ? '有（另外繳交錄音檔）' : '無'}`));
+  L.push('', '【六、學習反思】', S.refl || '（未填寫）');
+  return L.join('\n');
+}
+function refreshPreview(){ $('#preview').value = buildRecord(); }
+const refl = $('#refl'); refl.value = S.refl || '';
+refl.addEventListener('input', () => { S.refl = refl.value; save(); });
+['#stuName', '#stuSeat'].forEach(s => $(s).addEventListener('input', refreshPreview));
+$('#btnPrev').addEventListener('click', refreshPreview);
+$('#btnDl').addEventListener('click', () => {
+  refreshPreview();
+  const seat = $('#stuSeat').value.trim(), name = $('#stuName').value.trim();
+  if (!seat || !name) { $('#dlMsg').textContent = '請先填寫姓名與座號再下載。'; $('#stuName').focus(); return; }
+  saveFile(`氧化還原學習紀錄_${seat}_${name}.txt`.replace(/[\\/:*?"<>|]/g, ''), '﻿' + $('#preview').value);
+});
+$('#btnCopy').addEventListener('click', async () => {
+  refreshPreview(); const ta = $('#preview');
+  try { await navigator.clipboard.writeText(ta.value); toast('📋 已複製，可以貼到 Google 文件或 Classroom'); }
+  catch (e) { ta.focus(); ta.select(); try { document.execCommand('copy'); toast('📋 已複製'); } catch (e2) { $('#dlMsg').textContent = '請手動選取下方文字後按 Ctrl＋C（手機長按）複製。'; } }
+});
+let resetArm = false, resetT;
+$('#btnReset').addEventListener('click', e => {
+  const b = e.currentTarget;
+  if (!resetArm) { resetArm = true; b.textContent = '⚠️ 再按一次確認清除'; resetT = setTimeout(() => { resetArm = false; b.textContent = '🗑️ 清除我的進度'; }, 4000); return; }
+  clearTimeout(resetT); try { localStorage.removeItem(KEY); } catch (err) {} location.hash = '#learn'; location.reload();
+});
+
+/* ---- 初始化 ---- */
+applyFont(); renderConcepts(); renderMap(); renderPractice(); renderChal(); updateSim(); updateProgress();
+const h0 = location.hash.slice(1);
+showTab(TABS.includes(h0) ? h0 : (S.tab || 'learn'));
+}
+</script>
+</body>
+</html>
